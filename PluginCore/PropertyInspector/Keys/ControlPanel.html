@@ -1,0 +1,119 @@
+<!--suppress CssUnusedSymbol, CssNonIntegerLengthInPixels, JSUnusedGlobalSymbols -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title data-i18n-text="PropertyInspector.ControlPanel.PageTitle">Star Citizen Stream Deck Plugin PI - Control Panel</title>
+  <link href="../css/base.css" rel="stylesheet">
+  <link id="pi-theme-styles" rel="stylesheet">
+  <script src="../js/sc-preload.js"></script>
+  <script defer src="../js/sdpi-components.js"></script>
+  <script defer src="../js/sc-components.js"></script>
+  <script defer src="../js/pi-control-panel.js"></script>
+</head>
+<body>
+<div class="pi-container">
+  <div class="pi-panel">
+    <div class="pi-page-title" data-i18n-text="PropertyInspector.ControlPanel.Title">Control Panel</div>
+
+    <div class="pi-section">
+      <div class="pi-picker-grid pi-picker-grid--top">
+        <div class="pi-picker-row">
+          <div class="pi-picker-label" data-i18n-text="PropertyInspector.ControlPanel.ThemeLabel">Theme:</div>
+          <div class="pi-dropdown" id="themeDropdown"></div>
+        </div>
+
+        <div class="pi-picker-row">
+          <div class="pi-picker-label" data-i18n-text="PropertyInspector.ControlPanel.ChannelLabel">Channel:</div>
+          <div class="pi-dropdown" id="channelDropdown"></div>
+        </div>
+      </div>
+
+      <div class="pi-inline-banner" id="pi-install-warning-frame" style="display: none;">
+        <div class="pi-inline-error" id="pi-install-warning" style="display: none;"></div>
+      </div>
+    </div>
+
+    <div class="pi-section">
+      <div class="pi-section__header" data-i18n-text="PropertyInspector.ControlPanel.PluginLocale.Title">Plugin Language</div>
+
+      <div class="pi-content-box" data-i18n-text="PropertyInspector.ControlPanel.PluginLocale.Help">
+        Auto uses the detected system language. Manual override pins the plugin language for Property Inspector content.
+      </div>
+
+      <div class="pi-picker-grid">
+        <div class="pi-picker-row">
+          <div class="pi-picker-label" data-i18n-text="PropertyInspector.ControlPanel.PluginLocale.Label">Language:</div>
+          <div class="pi-dropdown" id="pluginLocaleDropdown"></div>
+        </div>
+      </div>
+
+      <div class="pi-status-list">
+        <div class="pi-status-row">
+            <div class="pi-status-label" data-i18n-text="PropertyInspector.ControlPanel.PluginLocale.StatusMode">Mode</div>
+            <div class="pi-status-value" id="pluginLocaleMode">Auto-detected</div>
+        </div>
+
+        <div class="pi-status-row">
+            <div class="pi-status-label" data-i18n-text="PropertyInspector.ControlPanel.PluginLocale.StatusOverride">Override</div>
+          <div class="pi-status-value" id="pluginLocaleOverride">None</div>
+        </div>
+
+        <div class="pi-status-row">
+            <div class="pi-status-label" data-i18n-text="PropertyInspector.ControlPanel.PluginLocale.StatusDetected">Detected</div>
+          <div class="pi-status-value" id="pluginLocaleDetected">Unavailable</div>
+        </div>
+
+        <div class="pi-status-row">
+            <div class="pi-status-label" data-i18n-text="PropertyInspector.ControlPanel.PluginLocale.StatusEffective">Effective</div>
+          <div class="pi-status-value" id="pluginLocaleEffective">English (en)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pi-section">
+      <div class="pi-section__header" data-i18n-text="PropertyInspector.ControlPanel.CustomPathsTitle">Custom Installation Paths</div>
+
+      <div class="pi-content-box" data-i18n-text="PropertyInspector.ControlPanel.CustomPathsHelp">
+        Set per-channel overrides by selecting the corresponding Data.p4k.
+      </div>
+
+      <div class="pi-picker-grid">
+        <div class="pi-picker-row">
+          <div class="pi-picker-label">LIVE</div>
+          <div class="pi-file-picker" data-accept=".p4k" id="liveP4KPicker"></div>
+        </div>
+
+        <div class="pi-picker-row">
+          <div class="pi-picker-label">HOTFIX</div>
+          <div class="pi-file-picker" data-accept=".p4k" id="hotfixP4KPicker"></div>
+        </div>
+
+        <div class="pi-picker-row">
+          <div class="pi-picker-label">PTU</div>
+          <div class="pi-file-picker" data-accept=".p4k" id="ptuP4KPicker"></div>
+        </div>
+
+        <div class="pi-picker-row">
+          <div class="pi-picker-label">EPTU</div>
+          <div class="pi-file-picker" data-accept=".p4k" id="eptuP4KPicker"></div>
+        </div>
+
+        <div class="pi-picker-row">
+          <div class="pi-picker-label">TECH-PREVIEW</div>
+          <div class="pi-file-picker" data-accept=".p4k" id="techPreviewP4KPicker"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pi-section">
+      <div class="pi-button-row">
+        <button class="pi-button" data-i18n-text="PropertyInspector.ControlPanel.ForceRedetection" id="forceRedetectBtn" type="button">Force Redetection</button>
+        <button class="pi-button pi-button--danger" data-i18n-text="PropertyInspector.ControlPanel.FactoryReset" id="factoryResetBtn" type="button">Factory Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

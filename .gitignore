@@ -1,0 +1,21 @@
+# Build Outputs
+**/bin/
+**/obj/
+
+# IDE
+.idea/
+.apm/
+.docs/
+.venv/
+site/
+.vs/
+*.user
+*.suo
+
+
+# OS
+.DS_Store
+Thumbs.db
+*.lscache
+/plugin-out
+/.cr

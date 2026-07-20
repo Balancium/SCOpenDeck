@@ -1,0 +1,31 @@
+name: CI
+permissions:
+    contents: read
+
+on:
+    push:
+        branches: [ "main" ]
+    pull_request:
+        branches: [ "main" ]
+
+jobs:
+    build_test:
+        runs-on: windows-latest
+
+        steps:
+            -   name: Checkout
+                uses: actions/checkout@v4
+
+            -   name: Setup .NET
+                uses: actions/setup-dotnet@v4
+                with:
+                    global-json-file: global.json
+
+            -   name: Build
+                run: dotnet build SCStreamDeck.sln -c Release
+
+            -   name: Test
+                run: dotnet test Tests/Tests.csproj -c Release --no-build
+
+            -   name: Ensure generated assets committed
+                run: git diff --exit-code

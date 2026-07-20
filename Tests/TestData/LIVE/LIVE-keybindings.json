@@ -1,0 +1,628 @@
+{
+  "metadata": {
+    "extractedAt": "2026-01-17T12:56:52.1350081Z",
+    "language": "english",
+    "activationModes": {
+      "tap": {
+        "OnPress": false,
+        "OnHold": false,
+        "OnRelease": true,
+        "PressTriggerThreshold": -1.0,
+        "ReleaseTriggerThreshold": 0.25,
+        "Retriggerable": false,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "double_tap": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": false,
+        "PressTriggerThreshold": -1.0,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": false,
+        "MultiTap": 2,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "double_tap_nonblocking": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": false,
+        "PressTriggerThreshold": -1.0,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": false,
+        "MultiTap": 2,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 0
+      },
+      "tap_quicker": {
+        "OnPress": false,
+        "OnHold": false,
+        "OnRelease": true,
+        "PressTriggerThreshold": -1.0,
+        "ReleaseTriggerThreshold": 0.15,
+        "Retriggerable": false,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "press": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": false,
+        "PressTriggerThreshold": -1.0,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": false,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "press_quicker": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": true,
+        "PressTriggerThreshold": -1.0,
+        "ReleaseTriggerThreshold": 0.15,
+        "Retriggerable": false,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "delayed_press": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": false,
+        "PressTriggerThreshold": 0.25,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": false,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "delayed_press_quicker": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": false,
+        "PressTriggerThreshold": 0.15,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": false,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "delayed_press_medium": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": false,
+        "PressTriggerThreshold": 0.5,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": false,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "delayed_press_long": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": false,
+        "PressTriggerThreshold": 1.5,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": false,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "hold": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": true,
+        "PressTriggerThreshold": -1.0,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": true,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "hold_no_retrigger": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": true,
+        "PressTriggerThreshold": -1.0,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": false,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "all": {
+        "OnPress": true,
+        "OnHold": true,
+        "OnRelease": true,
+        "PressTriggerThreshold": -1.0,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": true,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "delayed_hold": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": true,
+        "PressTriggerThreshold": 0.25,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": true,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "delayed_hold_long": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": true,
+        "PressTriggerThreshold": 1.5,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": true,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "delayed_hold_no_retrigger": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": true,
+        "PressTriggerThreshold": 0.15,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": false,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "hold_toggle": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": true,
+        "PressTriggerThreshold": -1.0,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": false,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.0,
+        "MultiTapBlock": 1
+      },
+      "smart_toggle": {
+        "OnPress": true,
+        "OnHold": false,
+        "OnRelease": true,
+        "PressTriggerThreshold": -1.0,
+        "ReleaseTriggerThreshold": -1.0,
+        "Retriggerable": false,
+        "MultiTap": 1,
+        "ReleaseTriggerDelay": 0.25,
+        "MultiTapBlock": 1
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "v_emergency_exit",
+      "label": "Emergency Exit Seat",
+      "description": "Press LShift + H to engage emergency exit",
+      "category": "@ui_CCSeatGeneral",
+      "mapName": "seat_general",
+      "mapLabel": "Vehicles - Seats and Operator Modes",
+      "activationMode": 0,
+      "bindings": {
+        "keyboard": "u+lshift",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "v_eject",
+      "label": "Eject",
+      "description": "@ui_CIEjectDesc",
+      "category": "@ui_CCSeatGeneral",
+      "mapName": "seat_general",
+      "mapLabel": "Vehicles - Seats and Operator Modes",
+      "activationMode": 4,
+      "bindings": {
+        "keyboard": "ralt+y",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "v_view_look_behind",
+      "label": "Look behind",
+      "description": "@ui_CILookBehindDesc",
+      "category": "@ui_CCSeatGeneral",
+      "mapName": "seat_general",
+      "mapLabel": "Vehicles - Seats and Operator Modes",
+      "activationMode": 15,
+      "bindings": {
+        "keyboard": "comma",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": "shoulderl+a"
+      }
+    },
+    {
+      "name": "v_view_pitch",
+      "label": "Look up / down",
+      "description": "@ui_CIPitchViewDesc",
+      "category": "FLIGHT",
+      "mapName": "spaceship_view",
+      "mapLabel": "Vehicles - View",
+      "activationMode": 4,
+      "bindings": {
+        "keyboard": null,
+        "mouse": null,
+        "joystick": "y",
+        "gamepad": "thumbry"
+      }
+    },
+    {
+      "name": "v_view_pitch_mouse",
+      "label": "Look up / down",
+      "description": "@ui_CIPitchViewDesc",
+      "category": "FLIGHT",
+      "mapName": "spaceship_view",
+      "mapLabel": "Vehicles - View",
+      "activationMode": 4,
+      "bindings": {
+        "keyboard": null,
+        "mouse": "maxis_y",
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "v_view_cycle_fwd",
+      "label": "Cycle camera view",
+      "description": "@ui_CICycleViewDesc",
+      "category": "FLIGHT",
+      "mapName": "spaceship_view",
+      "mapLabel": "Vehicles - View",
+      "activationMode": 0,
+      "bindings": {
+        "keyboard": "f4",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": "shoulderl+y"
+      }
+    },
+    {
+      "name": "v_view_zoom_in",
+      "label": "Zoom in (3rd person view)",
+      "description": "@ui_CIZoomInDesc",
+      "category": "FLIGHT",
+      "mapName": "spaceship_view",
+      "mapLabel": "Vehicles - View",
+      "activationMode": 10,
+      "bindings": {
+        "keyboard": null,
+        "mouse": "mwheel_up",
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "v_view_zoom_out",
+      "label": "Zoom out (3rd person view)",
+      "description": "@ui_CIZoomOutDesc",
+      "category": "FLIGHT",
+      "mapName": "spaceship_view",
+      "mapLabel": "Vehicles - View",
+      "activationMode": 10,
+      "bindings": {
+        "keyboard": null,
+        "mouse": "mwheel_down",
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "v_view_freelook_mode",
+      "label": "Freelook (Hold)",
+      "description": "@ui_CIUnlockViewDesc",
+      "category": "FLIGHT",
+      "mapName": "spaceship_view",
+      "mapLabel": "Vehicles - View",
+      "activationMode": 10,
+      "bindings": {
+        "keyboard": "z",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "v_throttle_full",
+      "label": "Full Throttle",
+      "description": "@ui_CIFullThrottleDesc",
+      "category": "FLIGHT",
+      "mapName": "spaceship_movement",
+      "mapLabel": "Vehicles - Movement",
+      "activationMode": 0,
+      "bindings": {
+        "keyboard": "f4",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": "lstick_up"
+      }
+    },
+    {
+      "name": "v_throttle_zero",
+      "label": "Zero Throttle",
+      "description": "@ui_CIZeroThrottleDesc",
+      "category": "FLIGHT",
+      "mapName": "spaceship_movement",
+      "mapLabel": "Vehicles - Movement",
+      "activationMode": 0,
+      "bindings": {
+        "keyboard": "f3",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": "lstick_down"
+      }
+    },
+    {
+      "name": "v_brake",
+      "label": "Afterburner/Brake",
+      "description": "@ui_CIAfterburnerDesc",
+      "category": "FLIGHT",
+      "mapName": "spaceship_movement",
+      "mapLabel": "Vehicles - Movement",
+      "activationMode": 10,
+      "bindings": {
+        "keyboard": "lshift",
+        "mouse": null,
+        "joystick": "button1",
+        "gamepad": "ltrigger"
+      }
+    },
+    {
+      "name": "v_target_cycle_fwd",
+      "label": "Cycle Target Forward",
+      "description": "@ui_CICycleTargetDesc",
+      "category": "FLIGHT",
+      "mapName": "spaceship_targeting",
+      "mapLabel": "Vehicles - Targeting",
+      "activationMode": 0,
+      "bindings": {
+        "keyboard": "t",
+        "mouse": null,
+        "joystick": "hat1_down",
+        "gamepad": "dpad_right"
+      }
+    },
+    {
+      "name": "view_move_target_Z_neg",
+      "label": "Z Offset Negative",
+      "description": "@ui_CIAdvanCamZOffsetNegDesc",
+      "category": "CAMERA",
+      "mapName": "view_director_mode",
+      "mapLabel": "Camera - Advanced Camera Controls",
+      "activationMode": 10,
+      "bindings": {
+        "keyboard": "pgdn",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "view_fov_in",
+      "label": "Increase FoV",
+      "description": "@ui_CIAdvanCamFOVIncreaseDesc",
+      "category": "CAMERA",
+      "mapName": "view_director_mode",
+      "mapLabel": "Camera - Advanced Camera Controls",
+      "activationMode": 1,
+      "bindings": {
+        "keyboard": "np_add",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "view_fov_out",
+      "label": "Decrease FoV",
+      "description": "@ui_CIAdvanCamFOVDecreaseDesc",
+      "category": "CAMERA",
+      "mapName": "view_director_mode",
+      "mapLabel": "Camera - Advanced Camera Controls",
+      "activationMode": 1,
+      "bindings": {
+        "keyboard": "np_subtract",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "v_toggle_mining_mode",
+      "label": "@ui_CIMiningMode",
+      "description": "Mining Mode Toggle",
+      "category": "Vehicle",
+      "mapName": "seat_general",
+      "mapLabel": "Vehicles - Seats and Operator Modes",
+      "activationMode": 4,
+      "bindings": {
+        "keyboard": "m",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "v_enter_remote_turret_1",
+      "label": "Enter Remote Turret 1",
+      "description": "@",
+      "category": "Vehicle",
+      "mapName": "seat_general",
+      "mapLabel": "Vehicles - Seats and Operator Modes",
+      "activationMode": 4,
+      "bindings": {
+        "keyboard": "rctrl+ralt+np_1",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "v_toggle_salvage_mode",
+      "label": "@ui_CISalvageMode",
+      "description": "Activate salvage mode when seated.",
+      "category": "Vehicle",
+      "mapName": "seat_general",
+      "mapLabel": "Vehicles - Seats and Operator Modes",
+      "activationMode": 4,
+      "bindings": {
+        "keyboard": "m",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "v_set_mining_mode",
+      "label": "@ui_v_set_mining_mode",
+      "description": "@ui_v_set_mining_mode_desc",
+      "category": "Vehicle",
+      "mapName": "seat_general",
+      "mapLabel": "Vehicles - Seats and Operator Modes",
+      "activationMode": 4,
+      "bindings": {
+        "keyboard": "rctrl+ralt+m",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": null
+      }
+    },
+    {
+      "name": "v_eva_jump",
+      "label": "Jump (EVA)",
+      "description": "@ui_CIEVAJumpDesc",
+      "category": "E.V.A.",
+      "mapName": "onfoot_eva",
+      "mapLabel": "On Foot - EVA",
+      "activationMode": 10,
+      "bindings": {
+        "keyboard": "space",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": "a"
+      }
+    },
+    {
+      "name": "v_eva_sprint",
+      "label": "Sprint (EVA)",
+      "description": "@ui_CIEVASprintDesc",
+      "category": "E.V.A.",
+      "mapName": "onfoot_eva",
+      "mapLabel": "On Foot - EVA",
+      "activationMode": 10,
+      "bindings": {
+        "keyboard": "lshift",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": "lstick_up"
+      }
+    },
+    {
+      "name": "v_eva_flashlight",
+      "label": "Toggle Flashlight (EVA)",
+      "description": "@ui_CIEVAFlashlightDesc",
+      "category": "E.V.A.",
+      "mapName": "onfoot_eva",
+      "mapLabel": "On Foot - EVA",
+      "activationMode": 0,
+      "bindings": {
+        "keyboard": "t",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": "dpad_up"
+      }
+    },
+    {
+      "name": "fps_interact",
+      "label": "Interact",
+      "description": "@ui_CIInteractDesc",
+      "category": "ON FOOT",
+      "mapName": "onfoot_general",
+      "mapLabel": "On Foot - General",
+      "activationMode": 10,
+      "bindings": {
+        "keyboard": "f",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": "a"
+      }
+    },
+    {
+      "name": "fps_jump",
+      "label": "Jump",
+      "description": "@ui_CIJmpDesc",
+      "category": "ON FOOT",
+      "mapName": "onfoot_general",
+      "mapLabel": "On Foot - General",
+      "activationMode": 10,
+      "bindings": {
+        "keyboard": "space",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": "a"
+      }
+    },
+    {
+      "name": "fps_crouch",
+      "label": "Crouch",
+      "description": "@ui_CICrouchDesc",
+      "category": "ON FOOT",
+      "mapName": "onfoot_general",
+      "mapLabel": "On Foot - General",
+      "activationMode": 10,
+      "bindings": {
+        "keyboard": "c",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": "b"
+      }
+    },
+    {
+      "name": "fps_sprint",
+      "label": "Sprint",
+      "description": "@ui_CISprintDesc",
+      "category": "ON FOOT",
+      "mapName": "onfoot_general",
+      "mapLabel": "On Foot - General",
+      "activationMode": 10,
+      "bindings": {
+        "keyboard": "lshift",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": "lstick_up"
+      }
+    },
+    {
+      "name": "fps_firearm_mode_switch",
+      "label": "Switch Firearm Mode",
+      "description": "@ui_CIFirearmModeSwitchDesc",
+      "category": "ON FOOT",
+      "mapName": "onfoot_general",
+      "mapLabel": "On Foot - General",
+      "activationMode": 0,
+      "bindings": {
+        "keyboard": "b",
+        "mouse": null,
+        "joystick": null,
+        "gamepad": "dpad_right"
+      }
+    }
+  ]
+}

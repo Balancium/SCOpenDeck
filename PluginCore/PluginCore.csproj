@@ -90,7 +90,7 @@
   </ItemGroup>
 
   <Target Name="BuildPropertyInspectorAssets" BeforeTargets="CopyFilesToOutputDirectory">
-    <Exec Command="dotnet run --project &quot;$(MSBuildProjectDirectory)\..\Tools\PiAssetsBuilder\PiAssetsBuilder.csproj&quot; --configuration $(Configuration) -- &quot;$(MSBuildProjectDirectory)\PropertyInspector&quot;" />
+    <Exec Command="dotnet run --project &quot;$(MSBuildProjectDirectory)/../Tools/PiAssetsBuilder/PiAssetsBuilder.csproj&quot; --configuration $(Configuration) -- &quot;$(MSBuildProjectDirectory)/PropertyInspector&quot;" />
   </Target>
 
   <Target Name="RemoveStalePublishRuntimeFolders" BeforeTargets="CopyFilesToOutputDirectory">

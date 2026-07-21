@@ -1,6 +1,6 @@
 using SCStreamDeck.Common;
 using SCStreamDeck.Models;
-using WindowsInput.Native;
+using SCStreamDeck.Services.Input.Native;
 
 namespace SCStreamDeck.Services.Keybinding;
 

@@ -111,6 +111,8 @@ public sealed class InstallLocatorService : IInstallLocatorService
     {
         HashSet<string> allRootPaths = new(StringComparer.OrdinalIgnoreCase);
 
+        AddLinuxInstallationPaths(allRootPaths);
+
         foreach (string logFile in _configReader.FindLogFiles())
         {
             HashSet<string> paths = await RsiLauncherConfigReader.ExtractPathsFromLogAsync(logFile, cancellationToken)
@@ -151,6 +153,48 @@ public sealed class InstallLocatorService : IInstallLocatorService
         }
 
         return allRootPaths;
+    }
+
+    private static void AddLinuxInstallationPaths(HashSet<string> rootPaths)
+    {
+        if (!OperatingSystem.IsLinux())
+        {
+            return;
+        }
+
+        string? customRoot =
+        Environment.GetEnvironmentVariable("SCOPENDECK_STAR_CITIZEN_ROOT");
+
+        if (!string.IsNullOrWhiteSpace(customRoot) &&
+            Directory.Exists(customRoot))
+        {
+            rootPaths.Add(customRoot);
+
+            Log.Debug(
+                $"[{nameof(InstallLocatorService)}] Found Linux installation from " +
+                $"SCOPENDECK_STAR_CITIZEN_ROOT: {customRoot}");
+        }
+
+        string? winePrefix =
+        Environment.GetEnvironmentVariable("WINEPREFIX");
+
+        if (!string.IsNullOrWhiteSpace(winePrefix))
+        {
+            string wineRoot = Path.Combine(
+                winePrefix,
+                "drive_c",
+                "Program Files",
+                "Roberts Space Industries",
+                "StarCitizen");
+
+            if (Directory.Exists(wineRoot))
+            {
+                rootPaths.Add(wineRoot);
+
+                Log.Debug(
+                    $"[{nameof(InstallLocatorService)}] Found Linux Wine installation: {wineRoot}");
+            }
+        }
     }
 
     private static List<SCInstallCandidate> DeduplicateCandidates(List<SCInstallCandidate> candidates)

@@ -2,9 +2,9 @@ using FluentAssertions;
 using Moq;
 using SCStreamDeck.Common;
 using SCStreamDeck.Models;
+using SCStreamDeck.Services.Input;
+using SCStreamDeck.Services.Input.Native;
 using SCStreamDeck.Services.Keybinding;
-using WindowsInput;
-using WindowsInput.Native;
 
 namespace Tests.Unit.Services.Keybinding;
 
@@ -15,18 +15,25 @@ public sealed class KeybindingExecutorServiceTests
     {
         KeybindingLoaderService loader = new(new SystemFileSystem());
 
-        Mock<IKeyboardSimulator> keyboard = new(MockBehavior.Strict);
-        keyboard.Setup(k => k.DelayedKeyPress(DirectInputKeyCode.DikF1, 50)).Returns(keyboard.Object);
+        Mock<IInputBackend> inputBackend = new(MockBehavior.Strict);
+        inputBackend
+        .Setup(i => i.KeyPress(
+            It.Is<IEnumerable<DirectInputKeyCode>>(m => !m.Any()),
+                               DirectInputKeyCode.DikF1,
+                               50));
 
-        Mock<IInputSimulator> inputSimulator = new(MockBehavior.Strict);
-        inputSimulator.SetupGet(i => i.Keyboard).Returns(keyboard.Object);
-
-        KeybindingExecutorService service = new(loader, inputSimulator.Object);
+        KeybindingExecutorService service = new(loader, inputBackend.Object);
 
         bool result = await service.ExecutePressNoRepeatAsync("TestAction", "f1");
 
         result.Should().BeTrue();
-        keyboard.Verify(k => k.DelayedKeyPress(DirectInputKeyCode.DikF1, 50), Times.Once);
+
+        inputBackend.Verify(
+            i => i.KeyPress(
+                It.Is<IEnumerable<DirectInputKeyCode>>(m => !m.Any()),
+                            DirectInputKeyCode.DikF1,
+                            50),
+                            Times.Once);
     }
 
     [Fact]
@@ -34,18 +41,21 @@ public sealed class KeybindingExecutorServiceTests
     {
         KeybindingLoaderService loader = new(new SystemFileSystem());
 
-        Mock<IMouseSimulator> mouse = new(MockBehavior.Strict);
-        mouse.Setup(m => m.LeftButtonClick()).Returns(mouse.Object);
+        Mock<IInputBackend> inputBackend = new(MockBehavior.Strict);
+        inputBackend.Setup(
+            i => i.MouseButtonClick(VirtualKeyCode.LBUTTON));
 
-        Mock<IInputSimulator> inputSimulator = new(MockBehavior.Strict);
-        inputSimulator.SetupGet(i => i.Mouse).Returns(mouse.Object);
+        KeybindingExecutorService service = new(loader, inputBackend.Object);
 
-        KeybindingExecutorService service = new(loader, inputSimulator.Object);
-
-        bool result = await service.ExecutePressNoRepeatAsync("TestAction", SCConstants.Input.Mouse.LeftButton);
+        bool result = await service.ExecutePressNoRepeatAsync(
+            "TestAction",
+            SCConstants.Input.Mouse.LeftButton);
 
         result.Should().BeTrue();
-        mouse.Verify(m => m.LeftButtonClick(), Times.Once);
+
+        inputBackend.Verify(
+            i => i.MouseButtonClick(VirtualKeyCode.LBUTTON),
+                            Times.Once);
     }
 
     [Fact]
@@ -53,18 +63,20 @@ public sealed class KeybindingExecutorServiceTests
     {
         KeybindingLoaderService loader = new(new SystemFileSystem());
 
-        Mock<IMouseSimulator> mouse = new(MockBehavior.Strict);
-        mouse.Setup(m => m.VerticalScroll(1)).Returns(mouse.Object);
+        Mock<IInputBackend> inputBackend = new(MockBehavior.Strict);
+        inputBackend.Setup(i => i.VerticalScroll(1));
 
-        Mock<IInputSimulator> inputSimulator = new(MockBehavior.Strict);
-        inputSimulator.SetupGet(i => i.Mouse).Returns(mouse.Object);
+        KeybindingExecutorService service = new(loader, inputBackend.Object);
 
-        KeybindingExecutorService service = new(loader, inputSimulator.Object);
-
-        bool result = await service.ExecutePressNoRepeatAsync("TestAction", SCConstants.Input.Mouse.WheelUp);
+        bool result = await service.ExecutePressNoRepeatAsync(
+            "TestAction",
+            SCConstants.Input.Mouse.WheelUp);
 
         result.Should().BeTrue();
-        mouse.Verify(m => m.VerticalScroll(1), Times.Once);
+
+        inputBackend.Verify(
+            i => i.VerticalScroll(1),
+                            Times.Once);
     }
 
     [Fact]
@@ -72,18 +84,20 @@ public sealed class KeybindingExecutorServiceTests
     {
         KeybindingLoaderService loader = new(new SystemFileSystem());
 
-        Mock<IMouseSimulator> mouse = new(MockBehavior.Strict);
-        mouse.Setup(m => m.VerticalScroll(-1)).Returns(mouse.Object);
+        Mock<IInputBackend> inputBackend = new(MockBehavior.Strict);
+        inputBackend.Setup(i => i.VerticalScroll(-1));
 
-        Mock<IInputSimulator> inputSimulator = new(MockBehavior.Strict);
-        inputSimulator.SetupGet(i => i.Mouse).Returns(mouse.Object);
+        KeybindingExecutorService service = new(loader, inputBackend.Object);
 
-        KeybindingExecutorService service = new(loader, inputSimulator.Object);
-
-        bool result = await service.ExecutePressNoRepeatAsync("TestAction", SCConstants.Input.Mouse.WheelDown);
+        bool result = await service.ExecutePressNoRepeatAsync(
+            "TestAction",
+            SCConstants.Input.Mouse.WheelDown);
 
         result.Should().BeTrue();
-        mouse.Verify(m => m.VerticalScroll(-1), Times.Once);
+
+        inputBackend.Verify(
+            i => i.VerticalScroll(-1),
+                            Times.Once);
     }
 
     [Fact]
@@ -91,11 +105,14 @@ public sealed class KeybindingExecutorServiceTests
     {
         KeybindingLoaderService loader = new(new SystemFileSystem());
 
-        Mock<IInputSimulator> inputSimulator = new(MockBehavior.Strict);
+        Mock<IInputBackend> inputBackend = new(MockBehavior.Strict);
 
-        KeybindingExecutorService service = new(loader, inputSimulator.Object);
+        KeybindingExecutorService service =
+        new(loader, inputBackend.Object);
 
-        bool result = await service.ExecutePressNoRepeatAsync("TestAction", "$$invalid$$");
+        bool result = await service.ExecutePressNoRepeatAsync(
+            "TestAction",
+            "$$invalid$$");
 
         result.Should().BeFalse();
     }
@@ -104,7 +121,9 @@ public sealed class KeybindingExecutorServiceTests
     public async Task ExecuteAsync_ReturnsFalse_WhenContextInvalid()
     {
         KeybindingLoaderService loader = new(new SystemFileSystem());
-        KeybindingExecutorService service = new(loader, Mock.Of<IInputSimulator>());
+
+        KeybindingExecutorService service =
+        new(loader, Mock.Of<IInputBackend>());
 
         KeybindingExecutionContext context = new()
         {
@@ -123,7 +142,9 @@ public sealed class KeybindingExecutorServiceTests
     public async Task ExecuteAsync_ReturnsFalse_WhenParseFails()
     {
         KeybindingLoaderService loader = new(new SystemFileSystem());
-        KeybindingExecutorService service = new(loader, Mock.Of<IInputSimulator>());
+
+        KeybindingExecutorService service =
+        new(loader, Mock.Of<IInputBackend>());
 
         KeybindingExecutionContext context = new()
         {
@@ -143,11 +164,16 @@ public sealed class KeybindingExecutorServiceTests
     {
         KeybindingLoaderService loader = new(new SystemFileSystem());
 
-        Mock<IKeyboardSimulator> keyboard = new();
-        Mock<IInputSimulator> inputSimulator = new();
-        inputSimulator.Setup(i => i.Keyboard).Returns(keyboard.Object);
+        Mock<IInputBackend> inputBackend = new();
 
-        KeybindingExecutorService service = new(loader, inputSimulator.Object);
+        inputBackend
+        .Setup(i => i.KeyPress(
+            It.Is<IEnumerable<DirectInputKeyCode>>(m => !m.Any()),
+                               DirectInputKeyCode.DikF1,
+                               50));
+
+        KeybindingExecutorService service =
+        new(loader, inputBackend.Object);
 
         KeybindingExecutionContext context = new()
         {
@@ -160,43 +186,64 @@ public sealed class KeybindingExecutorServiceTests
         bool result = await service.ExecuteAsync(context);
 
         result.Should().BeTrue();
-        keyboard.Verify(k => k.DelayedKeyPress(DirectInputKeyCode.DikF1, 50), Times.Once);
+
+        inputBackend.Verify(
+            i => i.KeyPress(
+                It.Is<IEnumerable<DirectInputKeyCode>>(m => !m.Any()),
+                            DirectInputKeyCode.DikF1,
+                            50),
+                            Times.Once);
     }
 
     [Fact]
     public void Constructor_ThrowsArgumentNullException_WhenLoaderServiceIsNull()
     {
-        Action act = () => new KeybindingExecutorService(null!, Mock.Of<IInputSimulator>());
+        Action act = () =>
+        new KeybindingExecutorService(
+            null!,
+            Mock.Of<IInputBackend>());
 
-        act.Should().Throw<ArgumentNullException>().WithParameterName("loaderService");
+        act.Should()
+        .Throw<ArgumentNullException>()
+        .WithParameterName("loaderService");
     }
 
     [Fact]
-    public void Constructor_ThrowsArgumentNullException_WhenInputSimulatorIsNull()
+    public void Constructor_ThrowsArgumentNullException_WhenInputBackendIsNull()
     {
         KeybindingLoaderService loader = new(new SystemFileSystem());
 
-        Action act = () => new KeybindingExecutorService(loader, null!);
+        Action act = () =>
+        new KeybindingExecutorService(loader, null!);
 
-        act.Should().Throw<ArgumentNullException>().WithParameterName("inputSimulator");
+        act.Should()
+        .Throw<ArgumentNullException>()
+        .WithParameterName("inputBackend");
     }
 
     [Fact]
     public async Task ExecuteAsync_ThrowsArgumentNullException_WhenContextIsNull()
     {
         KeybindingLoaderService loader = new(new SystemFileSystem());
-        KeybindingExecutorService service = new(loader, Mock.Of<IInputSimulator>());
 
-        Func<Task> act = async () => await service.ExecuteAsync(null!);
+        KeybindingExecutorService service =
+        new(loader, Mock.Of<IInputBackend>());
 
-        await act.Should().ThrowAsync<ArgumentNullException>().WithParameterName("context");
+        Func<Task> act =
+        async () => await service.ExecuteAsync(null!);
+
+        await act.Should()
+        .ThrowAsync<ArgumentNullException>()
+        .WithParameterName("context");
     }
 
     [Fact]
     public void Dispose_CanBeCalledMultipleTimes()
     {
         KeybindingLoaderService loader = new(new SystemFileSystem());
-        KeybindingExecutorService service = new(loader, Mock.Of<IInputSimulator>());
+
+        KeybindingExecutorService service =
+        new(loader, Mock.Of<IInputBackend>());
 
         Action act = () =>
         {

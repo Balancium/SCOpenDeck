@@ -19,7 +19,32 @@ public sealed record InstallationState(
     ///     Gets the computed Data.p4k path.
     /// </summary>
     [JsonIgnore]
-    private string DataP4KPath => Path.Combine(ChannelPath, SCConstants.Files.DataP4KFileName);
+    private string DataP4KPath =>
+    CombinePathPreservingStyle(
+        ChannelPath,
+        SCConstants.Files.DataP4KFileName);
+
+    private static string CombinePathPreservingStyle(
+        string directory,
+        string fileName)
+    {
+        if (IsWindowsStylePath(directory))
+        {
+            return $"{directory.TrimEnd('\\', '/')}\\{fileName}";
+        }
+
+        return Path.Combine(directory, fileName);
+    }
+
+    private static bool IsWindowsStylePath(string path) =>
+    IsWindowsDriveAbsolutePath(path) ||
+    path.StartsWith(@"\\", StringComparison.Ordinal);
+
+    private static bool IsWindowsDriveAbsolutePath(string path) =>
+    path.Length >= 3 &&
+    path[0] is >= 'A' and <= 'Z' or >= 'a' and <= 'z' &&
+    path[1] == ':' &&
+    path[2] is '\\' or '/';
 
     /// <summary>
     ///     Converts to an SCInstallCandidate for use in initialization.
@@ -66,7 +91,12 @@ public sealed record InstallationState(
             return false;
         }
 
-        string normalized = SecurePathValidator.TryNormalizePath(dataP4KPath, out string n) ? n : dataP4KPath.Trim();
+        string trimmedPath = dataP4KPath.Trim().Trim('"');
+
+        string normalized =
+        SecurePathValidator.TryNormalizePath(trimmedPath, out string n)
+        ? n
+        : trimmedPath;
 
         if (!File.Exists(normalized))
         {

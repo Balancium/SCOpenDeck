@@ -1,5 +1,5 @@
 using SCStreamDeck.Logging;
-using WindowsInput.Native;
+using SCStreamDeck.Services.Input.Native;
 
 namespace SCStreamDeck.Common;
 

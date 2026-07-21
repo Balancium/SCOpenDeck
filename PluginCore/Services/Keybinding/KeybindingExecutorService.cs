@@ -2,7 +2,7 @@ using SCStreamDeck.Logging;
 using SCStreamDeck.Models;
 using SCStreamDeck.Services.Keybinding.ActivationHandlers;
 using System.Collections.Concurrent;
-using WindowsInput;
+using SCStreamDeck.Services.Input;
 
 namespace SCStreamDeck.Services.Keybinding;
 
@@ -20,13 +20,13 @@ public sealed class KeybindingExecutorService : IDisposable
 
     public KeybindingExecutorService(
         KeybindingLoaderService loaderService,
-        IInputSimulator inputSimulator)
+        IInputBackend inputBackend)
     {
         _loaderService = loaderService ?? throw new ArgumentNullException(nameof(loaderService));
-        ArgumentNullException.ThrowIfNull(inputSimulator);
+        ArgumentNullException.ThrowIfNull(inputBackend);
 
         _handlerRegistry = new ActivationModeHandlerRegistry();
-        _inputExecutor = new KeybindingInputExecutor(inputSimulator, _holdStates, _activationTimers);
+        _inputExecutor = new KeybindingInputExecutor(inputBackend, _holdStates, _activationTimers);
     }
 
     public void Dispose()

@@ -1,6 +1,6 @@
 using FluentAssertions;
 using SCStreamDeck.Common;
-using WindowsInput.Native;
+using SCStreamDeck.Services.Input.Native;
 
 namespace Tests.Unit.Common;
 

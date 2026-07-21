@@ -6,7 +6,7 @@ using SCStreamDeck.Services.Data;
 using SCStreamDeck.Services.Installation;
 using SCStreamDeck.Services.Keybinding;
 using SCStreamDeck.Services.UI;
-using WindowsInput;
+using SCStreamDeck.Services.Input;
 
 namespace SCStreamDeck.Infrastructure;
 
@@ -22,7 +22,7 @@ public static class ServiceConfiguration
     {
         services.AddSingleton<IFileSystem, SystemFileSystem>();
 
-        services.AddSingleton<IInputSimulator, InputSimulator>();
+        services.AddSingleton<IInputBackend, LinuxUInputBackend>();
         services.AddSingleton<AudioPlayerService>();
 
         services.AddSingleton<PathProviderService>();

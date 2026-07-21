@@ -34,6 +34,12 @@ public static partial class KeyboardLayoutDetector
                 return s_cached;
             }
 
+            if (!OperatingSystem.IsWindows())
+            {
+                s_cached = new KeyboardLayoutInfo(s_defaultUsEnglishHkl);
+                return s_cached;
+            }
+
             IntPtr hklPtr = GetKeyboardLayout(0);
 
             // GetKeyboardLayout returns 0 (IntPtr.Zero) on failure

@@ -25,52 +25,31 @@ public sealed class InstallLocatorServiceTests
         }
     }
 
-    private static bool TryCreateCustomCandidateTest(SCChannel channel, string? customPath, out SCInstallCandidate? candidate)
+    private static bool TryCreateCustomCandidateTest(
+        SCChannel channel,
+        string? customPath,
+        out SCInstallCandidate? candidate)
     {
         candidate = null;
+
         if (string.IsNullOrWhiteSpace(customPath))
         {
             return false;
         }
 
-        string dataP4KPath = NormalizeOrTrim(customPath);
+        string trimmedPath = customPath.Trim().Trim('"');
 
-        if (!File.Exists(dataP4KPath))
-        {
-            return false;
-        }
-
-        if (!dataP4KPath.EndsWith("Data.p4k", StringComparison.OrdinalIgnoreCase))
-        {
-            return false;
-        }
-
-        string channelPath = NormalizeOrTrim(Path.GetDirectoryName(dataP4KPath));
-        string rootPath = NormalizeOrTrim(Path.GetDirectoryName(channelPath));
-
-        if (string.IsNullOrEmpty(channelPath) || string.IsNullOrEmpty(rootPath))
-        {
-            return false;
-        }
-
-        candidate = new SCInstallCandidate(
-            rootPath,
+        if (!InstallationState.TryCreateFromDataP4KPath(
             channel,
-            channelPath,
-            dataP4KPath,
-            InstallSource.UserProvided);
-        return true;
-    }
-
-    private static string NormalizeOrTrim(string? path)
-    {
-        if (string.IsNullOrWhiteSpace(path))
+            trimmedPath,
+            out InstallationState? installation) ||
+            installation is null)
         {
-            return string.Empty;
+            return false;
         }
 
-        string trimmed = path.Trim('"').Trim();
-        return trimmed.Replace('/', '\\');
+        candidate = installation.ToCandidate();
+        return true;
     }
 
     private sealed class TempAppData : IDisposable

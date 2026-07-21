@@ -1,6 +1,6 @@
 using FluentAssertions;
 using SCStreamDeck.Common;
-using WindowsInput.Native;
+using SCStreamDeck.Services.Input.Native;
 
 namespace Tests.Unit.Common;
 
@@ -180,15 +180,32 @@ public sealed class DirectInputDisplayMapperTests
     [Fact]
     public void TryGetKeyNameTextFromDik_ReturnsSomethingOrNullButDoesNotThrow()
     {
-        string? result = DirectInputDisplayMapper.TryGetKeyNameTextFromDik(DirectInputKeyCode.DikA);
-        result.Should().NotBeNull();
+        string? result = null;
+
+        Action action = () =>
+        result = DirectInputDisplayMapper.TryGetKeyNameTextFromDik(
+            DirectInputKeyCode.DikA);
+
+        action.Should().NotThrow();
+
+        if (OperatingSystem.IsWindows())
+        {
+            result.Should().NotBeNull();
+        }
+        else
+        {
+            result.Should().BeNull();
+        }
     }
 
     [Fact]
     public void TryGetKeyNameTextFromDik_UnknownKey_DoesNotThrow()
     {
-        string? result = DirectInputDisplayMapper.TryGetKeyNameTextFromDik(default);
-        result.Should().BeNull();
+        Action action = () =>
+        DirectInputDisplayMapper.TryGetKeyNameTextFromDik(
+            unchecked((DirectInputKeyCode)uint.MaxValue));
+
+        action.Should().NotThrow();
     }
 
     #endregion

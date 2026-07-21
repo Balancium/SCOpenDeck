@@ -1,5 +1,5 @@
 using System.Runtime.InteropServices;
-using WindowsInput.Native;
+using SCStreamDeck.Services.Input.Native;
 
 namespace SCStreamDeck.Common;
 
@@ -89,12 +89,15 @@ internal static class DirectInputDisplayMapper
             return true;
         }
 
-        string? keyName = TryGetKeyNameTextFromDik(dik);
-
-        if (!string.IsNullOrWhiteSpace(keyName) && !IsModifierKey(dik))
+        if (OperatingSystem.IsWindows())
         {
-            display = ToTitleCase(RemoveDikPrefix(keyName));
-            return true;
+            string? keyName = TryGetKeyNameTextFromDik(dik);
+
+            if (!string.IsNullOrWhiteSpace(keyName) && !IsModifierKey(dik))
+            {
+                display = ToTitleCase(RemoveDikPrefix(keyName));
+                return true;
+            }
         }
 
         if (IsModifierKey(dik))
@@ -152,6 +155,11 @@ internal static class DirectInputDisplayMapper
             return fixedDisplay;
         }
 
+        if (!OperatingSystem.IsWindows())
+        {
+            return ToTitleCase(RemoveDikPrefix(dik.ToString()));
+        }
+
         uint scanCode = (uint)dik;
         uint vk = NativeMethods.MapVirtualKeyEx(scanCode, 3, hkl);
 
@@ -188,6 +196,10 @@ internal static class DirectInputDisplayMapper
     /// </summary>
     internal static string? TryGetKeyNameTextFromDik(DirectInputKeyCode dik)
     {
+        if (!OperatingSystem.IsWindows())
+        {
+            return null;
+        }
         uint scanCode = (uint)dik;
         return GetKeyNameTextFromScanCode(scanCode);
     }

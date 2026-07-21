@@ -1,7 +1,7 @@
 using SCStreamDeck.Models;
 using System.Collections.Concurrent;
-using WindowsInput;
-using WindowsInput.Native;
+using SCStreamDeck.Services.Input;
+using SCStreamDeck.Services.Input.Native;
 
 // ReSharper disable SwitchStatementMissingSomeEnumCasesNoDefault
 // ReSharper disable SwitchStatementHandlesSomeKnownEnumValuesWithDefault
@@ -9,7 +9,7 @@ using WindowsInput.Native;
 namespace SCStreamDeck.Services.Keybinding.ActivationHandlers;
 
 internal sealed class KeybindingInputExecutor(
-    IInputSimulator inputSimulator,
+    IInputBackend inputBackend,
     ConcurrentDictionary<string, byte> holdStates,
     ConcurrentDictionary<string, Timer> activationTimers)
     : IInputExecutor
@@ -20,7 +20,7 @@ internal sealed class KeybindingInputExecutor(
     private readonly ConcurrentDictionary<string, byte> _holdStates =
         holdStates ?? throw new ArgumentNullException(nameof(holdStates));
 
-    private readonly IInputSimulator _inputSimulator = inputSimulator ?? throw new ArgumentNullException(nameof(inputSimulator));
+    private readonly IInputBackend _inputBackend = inputBackend ?? throw new ArgumentNullException(nameof(inputBackend));
 
     public bool ExecutePress(ParsedInput input)
     {
@@ -30,17 +30,10 @@ internal sealed class KeybindingInputExecutor(
                 (DirectInputKeyCode[] modifiers, DirectInputKeyCode[] keys) =
                     ((DirectInputKeyCode[], DirectInputKeyCode[]))input.Value;
 
-                foreach (DirectInputKeyCode key in keys)
-                {
-                    if (modifiers.Length > 0)
+                    foreach (DirectInputKeyCode key in keys)
                     {
-                        _inputSimulator.Keyboard.DelayedModifiedKeyStroke(modifiers, key, 50);
+                        _inputBackend.KeyPress(modifiers, key, 50);
                     }
-                    else
-                    {
-                        _inputSimulator.Keyboard.DelayedKeyPress(key, 50);
-                    }
-                }
 
                 return true;
 
@@ -64,17 +57,10 @@ internal sealed class KeybindingInputExecutor(
                 (DirectInputKeyCode[] modifiers, DirectInputKeyCode[] keys) =
                     ((DirectInputKeyCode[], DirectInputKeyCode[]))input.Value;
 
-                foreach (DirectInputKeyCode key in keys)
-                {
-                    if (modifiers.Length > 0)
+                    foreach (DirectInputKeyCode key in keys)
                     {
-                        _inputSimulator.Keyboard.DelayedModifiedKeyStroke(modifiers, key, 50);
+                        _inputBackend.KeyPress(modifiers, key, 50);
                     }
-                    else
-                    {
-                        _inputSimulator.Keyboard.DelayedKeyPress(key, 50);
-                    }
-                }
 
                 return true;
 
@@ -192,7 +178,7 @@ internal sealed class KeybindingInputExecutor(
     {
         foreach (DirectInputKeyCode modifier in modifiers)
         {
-            _inputSimulator.Keyboard.KeyDown(modifier);
+            _inputBackend.KeyDown(modifier);
         }
     }
 
@@ -200,7 +186,7 @@ internal sealed class KeybindingInputExecutor(
     {
         foreach (DirectInputKeyCode modifier in modifiers.Reverse())
         {
-            _inputSimulator.Keyboard.KeyUp(modifier);
+            _inputBackend.KeyUp(modifier);
         }
     }
 
@@ -211,14 +197,14 @@ internal sealed class KeybindingInputExecutor(
             (DirectInputKeyCode[] wheelModifiers, int wheelDirection) = wheelWithModifiers;
 
             PressModifiers(wheelModifiers);
-            _inputSimulator.Mouse.VerticalScroll(wheelDirection);
+            _inputBackend.VerticalScroll(wheelDirection);
             Thread.Sleep(50);
             ReleaseModifiers(wheelModifiers);
         }
         else
         {
             int wheelDir = (int)wheelValue;
-            _inputSimulator.Mouse.VerticalScroll(wheelDir);
+            _inputBackend.VerticalScroll(wheelDir);
         }
     }
 
@@ -233,14 +219,14 @@ internal sealed class KeybindingInputExecutor(
 
             foreach (DirectInputKeyCode key in keys)
             {
-                _inputSimulator.Keyboard.KeyDown(key);
+                _inputBackend.KeyDown(key);
             }
         }
         else
         {
             foreach (DirectInputKeyCode key in keys)
             {
-                _inputSimulator.Keyboard.KeyDown(key);
+                _inputBackend.KeyDown(key);
             }
         }
 
@@ -254,13 +240,13 @@ internal sealed class KeybindingInputExecutor(
             (DirectInputKeyCode[] wheelModifiers, int wheelDirection) = wheelWithModifiers;
 
             PressModifiers(wheelModifiers);
-            Timer scrollTimer = new(_ => _inputSimulator.Mouse.VerticalScroll(wheelDirection), null, 0, 50);
+            Timer scrollTimer = new(_ => _inputBackend.VerticalScroll(wheelDirection), null, 0, 50);
             _activationTimers[actionKey] = scrollTimer;
         }
         else
         {
             int wheelDir = (int)wheelValue;
-            Timer scrollTimer = new(_ => _inputSimulator.Mouse.VerticalScroll(wheelDir), null, 0, 50);
+            Timer scrollTimer = new(_ => _inputBackend.VerticalScroll(wheelDir), null, 0, 50);
             _activationTimers[actionKey] = scrollTimer;
         }
     }
@@ -272,7 +258,7 @@ internal sealed class KeybindingInputExecutor(
 
         foreach (DirectInputKeyCode key in keys)
         {
-            _inputSimulator.Keyboard.KeyUp(key);
+            _inputBackend.KeyUp(key);
         }
 
         if (modifiers.Length > 0)
@@ -325,19 +311,19 @@ internal sealed class KeybindingInputExecutor(
         switch (button)
         {
             case VirtualKeyCode.LBUTTON:
-                _inputSimulator.Mouse.LeftButtonClick();
+                _inputBackend.MouseButtonClick(VirtualKeyCode.LBUTTON);
                 break;
             case VirtualKeyCode.RBUTTON:
-                _inputSimulator.Mouse.RightButtonClick();
+                _inputBackend.MouseButtonClick(VirtualKeyCode.RBUTTON);
                 break;
             case VirtualKeyCode.MBUTTON:
-                _inputSimulator.Mouse.MiddleButtonClick();
+                _inputBackend.MouseButtonClick(VirtualKeyCode.MBUTTON);
                 break;
             case VirtualKeyCode.XBUTTON1:
-                _inputSimulator.Mouse.XButtonClick(1);
+                _inputBackend.MouseButtonClick(VirtualKeyCode.XBUTTON1);
                 break;
             case VirtualKeyCode.XBUTTON2:
-                _inputSimulator.Mouse.XButtonClick(2);
+                _inputBackend.MouseButtonClick(VirtualKeyCode.XBUTTON2);
                 break;
         }
     }
@@ -361,19 +347,19 @@ internal sealed class KeybindingInputExecutor(
         switch (button)
         {
             case VirtualKeyCode.LBUTTON:
-                _inputSimulator.Mouse.LeftButtonDown();
+                _inputBackend.MouseButtonDown(VirtualKeyCode.LBUTTON);
                 break;
             case VirtualKeyCode.RBUTTON:
-                _inputSimulator.Mouse.RightButtonDown();
+                _inputBackend.MouseButtonDown(VirtualKeyCode.RBUTTON);
                 break;
             case VirtualKeyCode.MBUTTON:
-                _inputSimulator.Mouse.MiddleButtonDown();
+                _inputBackend.MouseButtonDown(VirtualKeyCode.MBUTTON);
                 break;
             case VirtualKeyCode.XBUTTON1:
-                _inputSimulator.Mouse.XButtonDown(1);
+                _inputBackend.MouseButtonDown(VirtualKeyCode.XBUTTON1);
                 break;
             case VirtualKeyCode.XBUTTON2:
-                _inputSimulator.Mouse.XButtonDown(2);
+                _inputBackend.MouseButtonDown(VirtualKeyCode.XBUTTON2);
                 break;
         }
     }
@@ -397,19 +383,19 @@ internal sealed class KeybindingInputExecutor(
         switch (button)
         {
             case VirtualKeyCode.LBUTTON:
-                _inputSimulator.Mouse.LeftButtonUp();
+                _inputBackend.MouseButtonUp(VirtualKeyCode.LBUTTON);
                 break;
             case VirtualKeyCode.RBUTTON:
-                _inputSimulator.Mouse.RightButtonUp();
+                _inputBackend.MouseButtonUp(VirtualKeyCode.RBUTTON);
                 break;
             case VirtualKeyCode.MBUTTON:
-                _inputSimulator.Mouse.MiddleButtonUp();
+                _inputBackend.MouseButtonUp(VirtualKeyCode.MBUTTON);
                 break;
             case VirtualKeyCode.XBUTTON1:
-                _inputSimulator.Mouse.XButtonUp(1);
+                _inputBackend.MouseButtonUp(VirtualKeyCode.XBUTTON1);
                 break;
             case VirtualKeyCode.XBUTTON2:
-                _inputSimulator.Mouse.XButtonUp(2);
+                _inputBackend.MouseButtonUp(VirtualKeyCode.XBUTTON2);
                 break;
         }
     }

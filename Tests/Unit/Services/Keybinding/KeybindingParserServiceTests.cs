@@ -2,7 +2,7 @@ using FluentAssertions;
 using SCStreamDeck.Common;
 using SCStreamDeck.Models;
 using SCStreamDeck.Services.Keybinding;
-using WindowsInput.Native;
+using SCStreamDeck.Services.Input.Native;
 
 namespace Tests.Unit.Services.Keybinding;
 

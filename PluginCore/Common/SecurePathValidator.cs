@@ -25,7 +25,9 @@ public static class SecurePathValidator
             return false;
         }
 
-        if (IsBlockedBaseDirectory(baseDirectory) || ContainsTraversalSequence(path))
+        if (IsBlockedBaseDirectory(baseDirectory) ||
+            IsForeignAbsolutePath(path) ||
+            ContainsTraversalSequence(path))
         {
             return false;
         }
@@ -42,18 +44,71 @@ public static class SecurePathValidator
         baseDirectory.StartsWith(@"\\", StringComparison.Ordinal) ||
         !Directory.Exists(baseDirectory);
 
-    private static bool ContainsTraversalSequence(string path) => path.Contains("....", StringComparison.Ordinal);
+    private static bool ContainsTraversalSequence(string path)
+    {
+        if (path.Contains("....", StringComparison.Ordinal))
+        {
+            return true;
+        }
 
-    private static bool TryNormalizeWithinBase(string path, string baseDirectory, out string normalizedPath)
+        string normalizedSeparators = path.Replace('\\', '/');
+
+        return normalizedSeparators
+        .Split('/', StringSplitOptions.RemoveEmptyEntries)
+        .Any(segment => segment.Equals("..", StringComparison.Ordinal));
+    }
+
+    private static bool IsForeignAbsolutePath(string path)
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            return false;
+        }
+
+        string trimmedPath = path.Trim();
+
+        return IsWindowsDriveAbsolutePath(trimmedPath) ||
+        IsWindowsNetworkOrDevicePath(trimmedPath);
+    }
+
+    private static bool IsWindowsDriveAbsolutePath(string path) =>
+    path.Length >= 3 &&
+    IsAsciiLetter(path[0]) &&
+    path[1] == ':' &&
+    path[2] is '\\' or '/';
+
+    private static bool IsWindowsNetworkOrDevicePath(string path) =>
+    path.StartsWith(@"\\", StringComparison.Ordinal);
+
+    private static bool IsAsciiLetter(char value) =>
+    value is >= 'A' and <= 'Z' or >= 'a' and <= 'z';
+
+    private static string NormalizeSeparatorsForCurrentPlatform(string path) =>
+    path
+    .Replace('\\', Path.DirectorySeparatorChar)
+    .Replace('/', Path.DirectorySeparatorChar);
+
+    private static bool TryNormalizeWithinBase(
+        string path,
+        string baseDirectory,
+        out string normalizedPath)
     {
         try
         {
-            string fullPath = Path.GetFullPath(Path.Combine(baseDirectory, path));
             string fullBase = Path.GetFullPath(baseDirectory);
-            string fullBaseWithSeparator = Path.TrimEndingDirectorySeparator(fullBase) + Path.DirectorySeparatorChar;
+            string platformPath = NormalizeSeparatorsForCurrentPlatform(path);
+            string fullPath = Path.GetFullPath(Path.Combine(fullBase, platformPath));
 
-            if (fullPath.Equals(fullBase, StringComparison.OrdinalIgnoreCase) ||
-                fullPath.StartsWith(fullBaseWithSeparator, StringComparison.OrdinalIgnoreCase))
+            string fullBaseWithSeparator =
+            Path.TrimEndingDirectorySeparator(fullBase) +
+            Path.DirectorySeparatorChar;
+
+            StringComparison comparison = OperatingSystem.IsWindows()
+            ? StringComparison.OrdinalIgnoreCase
+            : StringComparison.Ordinal;
+
+            if (fullPath.Equals(fullBase, comparison) ||
+                fullPath.StartsWith(fullBaseWithSeparator, comparison))
             {
                 normalizedPath = fullPath;
                 return true;
@@ -62,10 +117,16 @@ public static class SecurePathValidator
             normalizedPath = string.Empty;
             return false;
         }
-
-        catch (Exception ex) when (ex is ArgumentException or SecurityException or NotSupportedException or PathTooLongException)
+        catch (Exception ex) when (
+            ex is ArgumentException or
+            SecurityException or
+            NotSupportedException or
+            PathTooLongException)
         {
-            Log.Err($"[{nameof(SecurePathValidator)}] Invalid path '{path}'", ex);
+            Log.Err(
+                $"[{nameof(SecurePathValidator)}] Invalid path '{path}'",
+                    ex);
+
             normalizedPath = string.Empty;
             return false;
         }
@@ -99,22 +160,68 @@ public static class SecurePathValidator
             return false;
         }
 
-        // Check for invalid colon usage (more than one colon indicates malformed path)
-        if (path.Count(c => c == ':') > 1)
+        string candidate = path.Trim();
+
+        if (candidate.Contains('\0'))
+        {
+            return false;
+        }
+
+        if (candidate.Count(c => c == ':') > 1)
         {
             return false;
         }
 
         try
         {
-            normalizedPath = Path.GetFullPath(path);
+            if (IsWindowsDriveAbsolutePath(candidate) ||
+                IsWindowsNetworkOrDevicePath(candidate))
+            {
+                normalizedPath = NormalizeWindowsPath(candidate);
+                return true;
+            }
+
+            string platformPath =
+            NormalizeSeparatorsForCurrentPlatform(candidate);
+
+            normalizedPath = Path.GetFullPath(platformPath);
             return true;
         }
-
-        catch (Exception ex) when (ex is ArgumentException or SecurityException or NotSupportedException or PathTooLongException)
+        catch (Exception ex) when (
+            ex is ArgumentException or
+            SecurityException or
+            NotSupportedException or
+            PathTooLongException)
         {
-            Log.Err($"[{nameof(SecurePathValidator)}] Invalid path '{path}'", ex);
+            Log.Err(
+                $"[{nameof(SecurePathValidator)}] Invalid path '{path}'",
+                    ex);
+
+            normalizedPath = string.Empty;
             return false;
         }
+    }
+
+    private static string NormalizeWindowsPath(string path)
+    {
+        string normalized = path.Replace('/', '\\');
+
+        bool isNetworkPath =
+        normalized.StartsWith(@"\\", StringComparison.Ordinal);
+
+        string prefix = isNetworkPath ? @"\\" : string.Empty;
+        string remainder = isNetworkPath
+        ? normalized[2..]
+        : normalized;
+
+        while (remainder.Contains(@"\\", StringComparison.Ordinal))
+        {
+            remainder = remainder.Replace(
+                @"\\",
+                @"\",
+                StringComparison.Ordinal);
+        }
+
+        return prefix + remainder;
     }
 }

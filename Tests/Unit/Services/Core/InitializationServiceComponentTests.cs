@@ -8,7 +8,7 @@ using SCStreamDeck.Services.Data;
 using SCStreamDeck.Services.Installation;
 using SCStreamDeck.Services.Keybinding;
 using System.Text;
-using WindowsInput;
+using SCStreamDeck.Services.Input;
 
 namespace Tests.Unit.Services.Core;
 
@@ -263,8 +263,8 @@ public sealed class InitializationServiceComponentTests : IDisposable
 
         KeybindingLoaderService loaderService = new(new SystemFileSystem());
 
-        Mock<IInputSimulator> inputSimulator = new(MockBehavior.Strict);
-        KeybindingExecutorService executorService = new(loaderService, inputSimulator.Object);
+        Mock<IInputBackend> inputBackend = new(MockBehavior.Strict);
+        KeybindingExecutorService executorService = new(loaderService, inputBackend.Object);
         KeybindingService keybindingService = new(loaderService, executorService);
 
         Mock<IP4KArchiveService> p4K = new(MockBehavior.Strict);

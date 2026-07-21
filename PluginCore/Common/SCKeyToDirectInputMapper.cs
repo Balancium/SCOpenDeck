@@ -1,4 +1,4 @@
-using WindowsInput.Native;
+using SCStreamDeck.Services.Input.Native;
 
 namespace SCStreamDeck.Common;
 

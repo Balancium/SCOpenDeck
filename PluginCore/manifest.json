@@ -94,13 +94,13 @@
   "Icon": "Images/pluginIcon",
   "URL": "https://github.com/ROBdk97/SCStreamDeck",
   "Version": "1.2.0.0",
-  "CodePath": "com.robdk97.scstreamdeck.exe",
+  "CodePath": "launch.sh",
   "Category": "Star Citizen Stream Deck",
   "CategoryIcon": "Images/categoryIcon",
   "OS": [
     {
-      "Platform": "windows",
-      "MinimumVersion": "10"
+      "Platform": "linux",
+      "MinimumVersion": "1"
     }
   ],
   "SDKVersion": 2,

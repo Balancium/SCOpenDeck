@@ -1,12 +1,12 @@
 {
-  "Name": "Star Citizen Stream Deck",
+  "Name": "SCOpenDeck",
   "Description": "Plugin that provides bindable actions for Star Citizen via Stream Deck.\nThis Plugin is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd.. Star Citizen®,Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.",
-  "Category": "Star Citizen Stream Deck",
-  "com.robdk97.scstreamdeck.adaptivekey": {
+  "Category": "SCOpenDeck",
+  "io.github.balancium.scopendeck.adaptivekey": {
     "Name": "Adaptive Key",
     "Tooltip": "Star Citizen Adaptive Key"
   },
-  "com.robdk97.scstreamdeck.adaptivedial": {
+  "io.github.balancium.scopendeck.adaptivedial": {
     "Name": "Adaptive Dial",
     "Tooltip": "Star Citizen Adaptive Dial",
     "Encoder": {
@@ -16,11 +16,11 @@
       }
     }
   },
-  "com.robdk97.scstreamdeck.togglekey": {
+  "io.github.balancium.scopendeck.togglekey": {
     "Name": "Toggle Key",
     "Tooltip": "Star Citizen Toggle Key"
   },
-  "com.robdk97.scstreamdeck.controlpanel": {
+  "io.github.balancium.scopendeck.controlpanel": {
     "Name": "Control Panel",
     "Tooltip": "Star Citizen Control Panel",
     "States": [
@@ -68,18 +68,18 @@
         }
       },
       "FunctionAction": {
-        "PageTitle": "Star Citizen Stream Deck Plugin PI - Adaptive Key",
+        "PageTitle": "SCOpenDeck Plugin PI - Adaptive Key",
         "SearchPlaceholder": "Search functions..."
       },
       "ToggleAction": {
-        "PageTitle": "Star Citizen Stream Deck Plugin PI - Toggle Key",
+        "PageTitle": "SCOpenDeck Plugin PI - Toggle Key",
         "ResetLabel": "Reset (s)",
         "ResetTooltip": "Hold duration (seconds) to flip state without executing the binding.",
         "ResetAriaLabel": "Reset hold seconds",
         "ResetDefaultTitle": "Reset to default"
       },
       "DialAction": {
-        "PageTitle": "Star Citizen Stream Deck Plugin PI - Adaptive Dial",
+        "PageTitle": "SCOpenDeck Plugin PI - Adaptive Dial",
         "RotateLeftLabel": "Rotate Left",
         "RotateLeftPlaceholder": "Select rotate-left function...",
         "RotateLeftHint": "Executed once for each tick when the dial rotates left.",
@@ -91,7 +91,7 @@
         "PushHint": "Uses the action activation mode while the dial is pressed and released."
       },
       "ControlPanel": {
-        "PageTitle": "Star Citizen Stream Deck Plugin PI - Control Panel",
+        "PageTitle": "SCOpenDeck Plugin PI - Control Panel",
         "Title": "Control Panel",
         "ThemeLabel": "Theme:",
         "ThemePlaceholder": "Selected theme",

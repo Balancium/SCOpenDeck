@@ -131,7 +131,7 @@ internal sealed class LinuxUInputDevice : IDisposable
                 Version = 1
             },
 
-            Name = "SCStreamDeck Virtual Input",
+            Name = "SCOpenDeck Virtual Input",
             FfEffectsMax = 0
         };
 

@@ -1,12 +1,12 @@
 {
-  "Name": "Star Citizen Stream Deck",
+  "Name": "SCOpenDeck",
   "Description": "Plugin qui fournit des actions assignables pour Star Citizen via Stream Deck.\nCe plugin n'est ni approuvé par, ni affilié au groupe de sociétés Cloud Imperium ou Roberts Space Industries. Tous les contenus et éléments du jeu sont protégés par le droit d'auteur de Cloud Imperium Rights LLC et Cloud Imperium Rights Ltd. Star Citizen®, Squadron 42®, Roberts Space Industries® et Cloud Imperium® sont des marques déposées de Cloud Imperium Rights LLC. Tous droits réservés.",
   "Category": "Star Citizen pour Stream Deck",
-  "com.robdk97.scstreamdeck.adaptivekey": {
+  "io.github.balancium.scopendeck.adaptivekey": {
     "Name": "Touche adaptative",
     "Tooltip": "Touche adaptative pour Star Citizen"
   },
-  "com.robdk97.scstreamdeck.adaptivedial": {
+  "io.github.balancium.scopendeck.adaptivedial": {
     "Name": "Molette adaptative",
     "Tooltip": "Molette adaptative pour Star Citizen",
     "Encoder": {
@@ -16,11 +16,11 @@
       }
     }
   },
-  "com.robdk97.scstreamdeck.togglekey": {
+  "io.github.balancium.scopendeck.togglekey": {
     "Name": "Touche à bascule",
     "Tooltip": "Touche à bascule pour Star Citizen"
   },
-  "com.robdk97.scstreamdeck.controlpanel": {
+  "io.github.balancium.scopendeck.controlpanel": {
     "Name": "Panneau de contrôle",
     "Tooltip": "Panneau de contrôle pour Star Citizen",
     "States": [
@@ -68,18 +68,18 @@
         }
       },
       "FunctionAction": {
-        "PageTitle": "Star Citizen Stream Deck Plugin PI - Touche adaptative",
+        "PageTitle": "SCOpenDeck Plugin PI - Touche adaptative",
         "SearchPlaceholder": "Rechercher des fonctions..."
       },
       "ToggleAction": {
-        "PageTitle": "Star Citizen Stream Deck Plugin PI - Touche à bascule",
+        "PageTitle": "SCOpenDeck Plugin PI - Touche à bascule",
         "ResetLabel": "Réinit. (s)",
         "ResetTooltip": "Durée de maintien (en secondes) pour inverser l'état sans exécuter l'affectation.",
         "ResetAriaLabel": "Durée de maintien de réinitialisation",
         "ResetDefaultTitle": "Réinitialiser par défaut"
       },
       "DialAction": {
-        "PageTitle": "Star Citizen Stream Deck Plugin PI - Molette adaptative",
+        "PageTitle": "SCOpenDeck Plugin PI - Molette adaptative",
         "RotateLeftLabel": "Rotation à gauche",
         "RotateLeftPlaceholder": "Sélectionner la fonction de rotation à gauche...",
         "RotateLeftHint": "Exécutée une fois pour chaque cran lorsque la molette tourne à gauche.",
@@ -91,7 +91,7 @@
         "PushHint": "Utilise le mode d'activation de l'action pendant l'appui et le relâchement de la molette."
       },
       "ControlPanel": {
-        "PageTitle": "Star Citizen Stream Deck Plugin PI - Panneau de contrôle",
+        "PageTitle": "SCOpenDeck Plugin PI - Panneau de contrôle",
         "Title": "Panneau de contrôle",
         "ThemeLabel": "Thème :",
         "ThemePlaceholder": "Thème sélectionné",

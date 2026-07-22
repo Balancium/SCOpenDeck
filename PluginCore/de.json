@@ -1,12 +1,12 @@
 {
-  "Name": "Star Citizen Stream Deck",
+  "Name": "SCOpenDeck",
   "Description": "Plugin, das bindbare Aktionen für Star Citizen über Stream Deck bereitstellt.\nDieses Plugin wird weder von der Cloud-Imperium- oder Roberts-Space-Industries-Unternehmensgruppe unterstützt noch mit ihr in Verbindung gebracht. Alle Spielinhalte und Materialien sind urheberrechtlich geschützt von Cloud Imperium Rights LLC und Cloud Imperium Rights Ltd. Star Citizen®, Squadron 42®, Roberts Space Industries® und Cloud Imperium® sind eingetragene Marken von Cloud Imperium Rights LLC. Alle Rechte vorbehalten.",
   "Category": "Star Citizen für Stream Deck",
-  "com.robdk97.scstreamdeck.adaptivekey": {
+  "io.github.balancium.scopendeck.adaptivekey": {
     "Name": "Adaptive Taste",
     "Tooltip": "Adaptive Taste für Star Citizen"
   },
-  "com.robdk97.scstreamdeck.adaptivedial": {
+  "io.github.balancium.scopendeck.adaptivedial": {
     "Name": "Adaptiver Drehregler",
     "Tooltip": "Adaptiver Drehregler für Star Citizen",
     "Encoder": {
@@ -16,11 +16,11 @@
       }
     }
   },
-  "com.robdk97.scstreamdeck.togglekey": {
+  "io.github.balancium.scopendeck.togglekey": {
     "Name": "Umschalttaste",
     "Tooltip": "Umschalttaste für Star Citizen"
   },
-  "com.robdk97.scstreamdeck.controlpanel": {
+  "io.github.balancium.scopendeck.controlpanel": {
     "Name": "Steuerpanel",
     "Tooltip": "Steuerpanel für Star Citizen",
     "States": [
@@ -68,18 +68,18 @@
         }
       },
       "FunctionAction": {
-        "PageTitle": "Star Citizen Stream Deck Plugin PI - Adaptive Taste",
+        "PageTitle": "SCOpenDeck Plugin PI - Adaptive Taste",
         "SearchPlaceholder": "Funktionen suchen..."
       },
       "ToggleAction": {
-        "PageTitle": "Star Citizen Stream Deck Plugin PI - Umschalttaste",
+        "PageTitle": "SCOpenDeck Plugin PI - Umschalttaste",
         "ResetLabel": "Reset (s)",
         "ResetTooltip": "Haltezeit (Sekunden), um den Zustand umzuschalten, ohne die Belegung auszuführen.",
         "ResetAriaLabel": "Reset-Haltezeit",
         "ResetDefaultTitle": "Auf Standard zurücksetzen"
       },
       "DialAction": {
-        "PageTitle": "Star Citizen Stream Deck Plugin PI - Adaptiver Drehregler",
+        "PageTitle": "SCOpenDeck Plugin PI - Adaptiver Drehregler",
         "RotateLeftLabel": "Nach links drehen",
         "RotateLeftPlaceholder": "Funktion für Linksdrehung auswählen...",
         "RotateLeftHint": "Wird bei jedem Rastschritt nach links einmal ausgeführt.",
@@ -91,7 +91,7 @@
         "PushHint": "Verwendet den Aktivierungsmodus der Aktion beim Drücken und Loslassen des Reglers."
       },
       "ControlPanel": {
-        "PageTitle": "Star Citizen Stream Deck Plugin PI - Steuerpanel",
+        "PageTitle": "SCOpenDeck Plugin PI - Steuerpanel",
         "Title": "Steuerpanel",
         "ThemeLabel": "Design:",
         "ThemePlaceholder": "Ausgewähltes Design",

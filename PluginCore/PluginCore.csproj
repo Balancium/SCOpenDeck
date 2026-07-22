@@ -4,14 +4,14 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <AssemblyName>com.robdk97.scstreamdeck</AssemblyName>
+    <AssemblyName>io.github.balancium.scopendeck</AssemblyName>
     <RootNamespace>SCStreamDeck</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AssemblyTitle>SC Stream Deck</AssemblyTitle>
     <AssemblyDescription>Plugin that provides bindable actions for Star Citizen via Stream Deck.</AssemblyDescription>
-    <AssemblyCompany>ROBdk97</AssemblyCompany>
+    <AssemblyCompany>Balancium</AssemblyCompany>
     <AssemblyProduct>SC Stream Deck</AssemblyProduct>
     <AssemblyCopyright>Copyright 2025 ROBdk97</AssemblyCopyright>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
@@ -25,10 +25,10 @@
     <NoWarn>NU1701, CA1014, CA1069, CA1707, CA1720</NoWarn>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <OutputPath>bin\Debug\com.robdk97.scstreamdeck.sdPlugin\</OutputPath>
+    <OutputPath>bin\Debug\io.github.balancium.scopendeck.sdPlugin\</OutputPath>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <OutputPath>bin\Release\com.robdk97.scstreamdeck.sdPlugin\</OutputPath>
+    <OutputPath>bin\Release\io.github.balancium.scopendeck.sdPlugin\</OutputPath>
   </PropertyGroup>
 
   <!-- EditorConfig -->

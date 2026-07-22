@@ -15,7 +15,7 @@
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Star Citizen Adaptive Key",
-      "UUID": "com.robdk97.scstreamdeck.adaptivekey",
+      "UUID": "io.github.balancium.scopendeck.adaptivekey",
       "PropertyInspectorPath": "PropertyInspector/Keys/AdaptiveKey.html"
     },
     {
@@ -40,7 +40,7 @@
       ],
       "SupportedInMultiActions": false,
       "Tooltip": "Star Citizen Adaptive Dial",
-      "UUID": "com.robdk97.scstreamdeck.adaptivedial",
+      "UUID": "io.github.balancium.scopendeck.adaptivedial",
       "PropertyInspectorPath": "PropertyInspector/Dials/AdaptiveDial.html"
     },
     {
@@ -63,7 +63,7 @@
       ],
       "SupportedInMultiActions": false,
       "Tooltip": "Star Citizen Toggle Key",
-      "UUID": "com.robdk97.scstreamdeck.togglekey",
+      "UUID": "io.github.balancium.scopendeck.togglekey",
       "PropertyInspectorPath": "PropertyInspector/Keys/ToggleKey.html",
       "DisableAutomaticStates": true
     },
@@ -83,19 +83,19 @@
       ],
       "SupportedInMultiActions": false,
       "Tooltip": "Star Citizen Control Panel",
-      "UUID": "com.robdk97.scstreamdeck.controlpanel",
+      "UUID": "io.github.balancium.scopendeck.controlpanel",
       "PropertyInspectorPath": "PropertyInspector/Keys/ControlPanel.html"
     }
   ],
-  "Author": "ROBdk97",
-  "Name": "Star Citizen Stream Deck",
-  "UUID": "com.robdk97.scstreamdeck",
-  "Description": "Plugin that provides bindable actions for Star Citizen via Stream Deck.\nThis Plugin is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd.. Star Citizen®,Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.",
+  "Author": "Balancium",
+  "Name": "SCOpenDeck",
+  "UUID": "io.github.balancium.scopendeck",
+  "Description": "Plugin that provides bindable actions for Star Citizen via OpenDeck.\nThis Plugin is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd.. Star Citizen®,Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.",
   "Icon": "Images/pluginIcon",
-  "URL": "https://github.com/ROBdk97/SCStreamDeck",
+  "URL": "https://github.com/Balancium/SCOpenDeck",
   "Version": "1.2.0.0",
   "CodePath": "launch.sh",
-  "Category": "Star Citizen Stream Deck",
+  "Category": "SCOpenDeck",
   "CategoryIcon": "Images/categoryIcon",
   "OS": [
     {

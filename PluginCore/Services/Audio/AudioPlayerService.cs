@@ -1,9 +1,11 @@
 using NAudio.CoreAudioApi;
+using NAudio.SoundFile;
 using NAudio.Wave;
+using NAudio.Wave.Alsa;
 using NAudio.Wave.SampleProviders;
 using SCStreamDeck.Logging;
 using System.Diagnostics.CodeAnalysis;
-
+using System.Runtime.Versioning;
 namespace SCStreamDeck.Services.Audio;
 
 /// <summary>
@@ -12,24 +14,61 @@ namespace SCStreamDeck.Services.Audio;
 /// </summary>
 public sealed class AudioPlayerService : IDisposable
 {
-    private readonly MMDeviceEnumerator _deviceEnumerator;
+    private readonly MMDeviceEnumerator? _deviceEnumerator;
     private readonly Lock _lock = new();
     private readonly MixingSampleProvider _mixer;
-    private readonly WasapiOut _outputDevice;
+    private readonly IWavePlayer _outputDevice;
     private bool _disposed;
 
     public AudioPlayerService()
     {
-        _deviceEnumerator = new MMDeviceEnumerator();
+        _mixer =
+        new MixingSampleProvider(
+            WaveFormat.CreateIeeeFloatWaveFormat(48000, 2))
+        {
+            ReadFully = true
+        };
 
-        MMDevice device = _deviceEnumerator.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia);
-        _outputDevice = new WasapiOut(device, AudioClientShareMode.Shared, false, 50);
+        if (OperatingSystem.IsWindows())
+        {
+            (_deviceEnumerator, _outputDevice) =
+            CreateWindowsOutputDevice();
+        }
+        else if (OperatingSystem.IsLinux())
+        {
+            _outputDevice = new AlsaOut();
+        }
+        else
+        {
+            throw new PlatformNotSupportedException(
+                "Audio playback is supported only on Windows and Linux.");
+        }
 
-        _mixer = new MixingSampleProvider(WaveFormat.CreateIeeeFloatWaveFormat(48000, 2)) { ReadFully = true };
-
-        _outputDevice.Init(_mixer);
+        _outputDevice.Init(new SampleToWaveProvider(_mixer));
         _outputDevice.Play();
     }
+        [SupportedOSPlatform("windows")]
+        private static (
+            MMDeviceEnumerator DeviceEnumerator,
+            IWavePlayer OutputDevice)
+        CreateWindowsOutputDevice()
+        {
+            MMDeviceEnumerator deviceEnumerator = new();
+
+            MMDevice device =
+            deviceEnumerator.GetDefaultAudioEndpoint(
+                DataFlow.Render,
+                Role.Multimedia);
+
+            IWavePlayer outputDevice =
+            new WasapiPlayerBuilder()
+            .WithDevice(device)
+            .WithSharedMode()
+            .WithLatency(50)
+            .Build();
+
+            return (deviceEnumerator, outputDevice);
+        }
 
     /// <summary>
     ///     Disposes audio resources.
@@ -55,7 +94,11 @@ public sealed class AudioPlayerService : IDisposable
 
             _outputDevice.Stop();
             _outputDevice.Dispose();
-            _deviceEnumerator.Dispose();
+
+            if (OperatingSystem.IsWindows())
+            {
+                _deviceEnumerator?.Dispose();
+            }
 
             _disposed = true;
         }
@@ -85,18 +128,49 @@ public sealed class AudioPlayerService : IDisposable
 
     private static AudioReaderAdapter CreateReaderAdapter(string filePath)
     {
+        if (OperatingSystem.IsWindows())
+        {
+            return CreateWindowsReaderAdapter(filePath);
+        }
+
+        if (OperatingSystem.IsLinux())
+        {
+            SoundFileReader reader = new(filePath);
+
+            return new AudioReaderAdapter(
+                reader,
+                reader);
+        }
+
+        throw new PlatformNotSupportedException(
+            "Audio decoding is supported only on Windows and Linux.");
+    }
+
+    [SupportedOSPlatform("windows")]
+    private static AudioReaderAdapter CreateWindowsReaderAdapter(
+        string filePath)
+    {
         try
         {
             AudioFileReader reader = new(filePath);
+
             return new AudioReaderAdapter(reader);
         }
-        catch (Exception ex)
+        catch (InvalidOperationException ex)
         {
             Log.Debug(
-                $"[{nameof(AudioPlayerService)}] AudioFileReader failed, falling back to MediaFoundationReader{Environment.NewLine}{ex}");
+                $"[{nameof(AudioPlayerService)}] AudioFileReader failed, " +
+                $"falling back to MediaFoundationReader" +
+                $"{Environment.NewLine}{ex}");
+
             MediaFoundationReader reader = new(filePath);
-            ISampleProvider sampleProvider = reader.ToSampleProvider();
-            return new AudioReaderAdapter(sampleProvider, reader);
+
+            ISampleProvider sampleProvider =
+            reader.ToSampleProvider();
+
+            return new AudioReaderAdapter(
+                sampleProvider,
+                reader);
         }
     }
 

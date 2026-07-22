@@ -2,34 +2,44 @@ using NAudio.Wave;
 
 namespace SCStreamDeck.Services.Audio;
 
-/// <summary>
-///     Adapter that automatically disposes an audio reader when playback completes.
-/// </summary>
-internal sealed class AudioReaderAdapter(ISampleProvider source, IDisposable? disposeTarget = null) : ISampleProvider
+internal sealed class AudioReaderAdapter(
+    ISampleProvider source,
+    IDisposable? disposeTarget = null)
+    : ISampleProvider,
+      IDisposable
 {
-    private readonly IDisposable? _disposeTarget = disposeTarget ?? source as IDisposable;
-    private readonly ISampleProvider _source = source ?? throw new ArgumentNullException(nameof(source));
+    private readonly IDisposable? _disposeTarget =
+        disposeTarget ?? source as IDisposable;
+
     private bool _disposed;
 
-    public WaveFormat WaveFormat { get; } = source.WaveFormat;
+    public WaveFormat WaveFormat => source.WaveFormat;
 
-    public int Read(float[] buffer, int offset, int count)
+    public int Read(Span<float> buffer)
     {
         if (_disposed)
         {
             return 0;
         }
 
-        int samplesRead = _source.Read(buffer, offset, count);
+        int samplesRead = source.Read(buffer);
 
-        if (samplesRead != 0)
+        if (samplesRead == 0)
         {
-            return samplesRead;
+            Dispose();
+        }
+
+        return samplesRead;
+    }
+
+    public void Dispose()
+    {
+        if (_disposed)
+        {
+            return;
         }
 
         _disposeTarget?.Dispose();
         _disposed = true;
-
-        return samplesRead;
     }
 }

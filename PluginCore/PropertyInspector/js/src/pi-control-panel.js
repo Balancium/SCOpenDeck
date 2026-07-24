@@ -256,6 +256,7 @@
       const picker = SCPI?.ui?.filePicker?.createFilePicker?.({
         rootId,
         displayMode: 'full',
+        editable: true,
         placeholderText: {key: 'PropertyInspector.ControlPanel.OverridePlaceholder', fallback: 'No override'},
         buttonText: {key: 'PropertyInspector.Common.FilePicker.Button', fallback: 'FILE'},
         selectTitle: {
@@ -275,7 +276,6 @@
           });
         }
       });
-
       pickers.set(channel, picker);
     }
 

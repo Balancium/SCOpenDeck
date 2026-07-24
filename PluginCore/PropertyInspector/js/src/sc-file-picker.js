@@ -74,9 +74,20 @@
     const display = document.createElement('div');
     display.className = 'file-picker-display';
 
-    const filename = document.createElement('span');
+    const editable = opts.editable === true;
+    const filename = document.createElement(editable ? 'input' : 'span');
     filename.className = 'filename-text';
-    filename.textContent = placeholderText;
+
+    if (editable) {
+      filename.type = 'text';
+      filename.value = '';
+      filename.placeholder = placeholderText;
+      filename.autocomplete = 'off';
+      filename.spellcheck = false;
+    } else {
+      filename.textContent = placeholderText;
+    }
+
     display.appendChild(filename);
 
     const selectButton = document.createElement('button');
@@ -126,10 +137,11 @@
     const clearTitleSpec = options.clearTitle !== undefined
       ? options.clearTitle
       : {key: 'PropertyInspector.Common.FilePicker.Clear', fallback: 'Clear'};
-    const settingsKey = options.settingsKey;
-    const displayMode = options.displayMode || 'basename'; // 'basename' | 'full'
-    const onValueChanged = typeof options.onValueChanged === 'function' ? options.onValueChanged : null;
-    const initialValue = typeof options.initialValue === 'string' ? options.initialValue : '';
+      const settingsKey = options.settingsKey;
+      const displayMode = options.displayMode || 'basename'; // 'basename' | 'full'
+      const editable = options.editable === true;
+      const onValueChanged = typeof options.onValueChanged === 'function' ? options.onValueChanged : null;
+      const initialValue = typeof options.initialValue === 'string' ? options.initialValue : '';
 
     const inputEl = rootEl.querySelector('input[type="file"]');
     const buttonEl = rootEl.querySelector('.file-picker-button');
@@ -173,10 +185,16 @@
     function render(value) {
       const hasValue = typeof value === 'string' && value.length > 0;
       const text = hasValue
-        ? (displayMode === 'full' ? value : getFileName(value))
-        : getPlaceholderText();
+      ? (displayMode === 'full' ? value : getFileName(value))
+      : getPlaceholderText();
 
-      filenameEl.textContent = text;
+      if (editable) {
+        filenameEl.value = hasValue ? text : '';
+        filenameEl.placeholder = getPlaceholderText();
+      } else {
+        filenameEl.textContent = text;
+      }
+
       filenameEl.title = hasValue ? value : '';
       clearEl.disabled = !hasValue;
     }
@@ -216,6 +234,20 @@
       setValue('', {persist: true});
     }
 
+    if (editable) {
+      filenameEl.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter') {
+          return;
+        }
+
+        event.preventDefault();
+
+        const value = String(filenameEl.value || '').trim();
+        setValue(value, {persist: true});
+        filenameEl.blur();
+      });
+    }
+
     buttonEl.addEventListener('click', () => {
       inputEl.click();
     });
@@ -226,12 +258,22 @@
       const sanitizedValue = sanitizeFilePath(rawValue);
       const selectedPath = file?.path || sanitizedValue;
 
+      if (editable) {
+        const displayValue = file?.name || sanitizedValue;
+
+        if (displayValue) {
+          currentValue = displayValue;
+          render(currentValue);
+        }
+
+        return;
+      }
+
       if (selectedPath) {
         setValue(selectedPath, {persist: true});
         return;
       }
 
-      // Fallback: show the file name even if the sandbox hides the path.
       if (file?.name) {
         render(file.name);
       }
@@ -295,6 +337,7 @@
       : {key: 'PropertyInspector.Common.FilePicker.NoFileSelected', fallback: 'No file selected'};
     const settingsKey = options.settingsKey;
     const displayMode = options.displayMode || 'basename'; // 'basename' | 'full'
+    const editable = options.editable === true;
     const onValueChanged = typeof options.onValueChanged === 'function' ? options.onValueChanged : null;
     const initialValue = typeof options.initialValue === 'string' ? options.initialValue : '';
 
@@ -303,6 +346,13 @@
     const clearEl = document.getElementById(clearId);
     const displayEl = document.getElementById(displayId);
     const filenameEl = displayEl ? displayEl.querySelector(filenameSelector) : null;
+
+    if (editable) {
+      filenameEl.contentEditable = 'plaintext-only';
+      filenameEl.spellcheck = false;
+      filenameEl.setAttribute('role', 'textbox');
+      filenameEl.setAttribute('aria-label', 'Full file path');
+    }
 
     if (!inputEl || !buttonEl || !clearEl || !displayEl || !filenameEl) {
       return null;
@@ -367,6 +417,37 @@
       setValue('', {persist: true});
     }
 
+    if (editable) {
+      filenameEl.addEventListener('focus', () => {
+        if (!currentValue) {
+          filenameEl.textContent = '';
+        }
+      });
+
+      filenameEl.addEventListener('blur', () => {
+        const value = String(filenameEl.textContent || '').trim();
+
+        if (!value) {
+          render(currentValue);
+          return;
+        }
+
+        setValue(value, {persist: true});
+      });
+
+      filenameEl.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter') {
+          return;
+        }
+
+        event.preventDefault();
+
+        const value = String(filenameEl.textContent || '').trim();
+        setValue(value, {persist: true});
+        filenameEl.blur();
+      });
+    }
+
     buttonEl.addEventListener('click', () => {
       inputEl.click();
     });
@@ -377,12 +458,24 @@
       const sanitizedValue = sanitizeFilePath(rawValue);
       const selectedPath = file?.path || sanitizedValue;
 
+      // OpenDeck currently exposes only the basename for browser-selected files.
+      // In editable mode, display that filename but do not submit it as a path.
+      if (editable) {
+        const displayValue = file?.name || sanitizedValue;
+
+        if (displayValue) {
+          currentValue = displayValue;
+          render(currentValue);
+        }
+
+        return;
+      }
+
       if (selectedPath) {
         setValue(selectedPath, {persist: true});
         return;
       }
 
-      // Fallback: show the file name even if the sandbox hides the path.
       if (file?.name) {
         render(file.name);
       }

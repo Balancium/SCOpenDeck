@@ -1,6 +1,7 @@
-site_name: Star Citizen Stream Deck
-site_description: User guide for the Star Citizen Stream Deck plugin
-site_url: https://robdk97.github.io/SCStreamDeck/
+site_name: Star Citizen OpenDeck
+site_description: User guide for the Star Citizen OpenDeck plugin
+site_author: Balancium
+site_url: https://balancium.github.io/SCOpenDeck/
 
 theme:
   name: material
@@ -18,8 +19,8 @@ theme:
     - search.suggest
     - search.highlight
 
-repo_url: https://github.com/ROBdk97/SCStreamDeck
-repo_name: ROBdk97/SCStreamDeck
+repo_url: https://github.com/Balancium/SCOpenDeck
+repo_name: Balancium/SCOpenDeck
 
 plugins:
   - search
@@ -32,14 +33,14 @@ markdown_extensions:
   - pymdownx.superfences
 
 extra_css:
-  - stylesheets/scsd.css
+  - stylesheets/scopendeck.css
 
 nav:
     - Home: index.md
     - Getting Started:
           - Download & Installation: install.md
           - Update & Uninstall: update.md
-    - Using the Plugin:
+    - Using SCOpenDeck:
           - Usage: usage.md
           - Themes:
                 - About Themes: themes.md

@@ -1,14 +1,14 @@
-# Contributing to Star Citizen Stream Deck
+# Contributing to Star Citizen OpenDeck
 
-Thank you for your interest in contributing to the Star Citizen Stream Deck plugin! Every contribution counts - whether it's bug reports, feature requests, or code changes.
+Thank you for your interest in contributing to the Star Citizen OpenDeck plugin! Every contribution counts - whether it's bug reports, feature requests, or code changes.
 
 ---
 
 ## How to Contribute
 
 ### Reporting Issues
-- Use the [GitHub Issues](https://github.com/ROBdk97/SCStreamDeck/issues) page to report bugs or suggest features.
-- Include as much detail as possible: steps to reproduce, expected behavior, and your environment (OS, Stream Deck software version, etc.).
+- Use the [GitHub Issues](https://https://github.com/Balancium/SCOpenDeck/issues) page to report bugs or suggest features.
+- Include as much detail as possible: steps to reproduce, expected behavior, and your environment (Linux Distro, OpenDeck software version, etc.).
 
 ### Submitting Changes
 1. Fork the repository.
@@ -44,4 +44,4 @@ Thank you for your interest in contributing to the Star Citizen Stream Deck plug
 - Ensure tests pass before submitting your PR.
 
 ## Questions?
-If you have any questions, feel free to open an issue or contact me on Discord: chris_nw85
+If you have any questions, feel free to open an issue or contact me on Discord:

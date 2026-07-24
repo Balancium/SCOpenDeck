@@ -82,6 +82,8 @@
 
   SCPI?.ui?.filePicker?.createFilePicker?.({
     rootId: 'audioFilePicker',
+    displayMode: 'full',
+    editable: true,
     placeholderText: { key: 'PropertyInspector.Common.FilePicker.NoFileSelected', fallback: 'No file selected' },
     buttonText: { key: 'PropertyInspector.Common.FilePicker.Button', fallback: 'FILE' },
     selectTitle: { key: 'PropertyInspector.Common.Audio.SelectTitle', fallback: 'Select audio file' },

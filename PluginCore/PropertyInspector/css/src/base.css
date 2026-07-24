@@ -897,6 +897,19 @@ body {
   color: var(--color-text-secondary);
 }
 
+.file-picker-display input.filename-text {
+ width: 100%;
+ margin: 0;
+ padding: 0;
+ border: 0;
+ background: transparent;
+ font-family: inherit;
+}
+
+.file-picker-display input.filename-text::placeholder {
+ color: var(--color-text-tertiary);
+}
+
 .file-picker-clear {
   padding: var(--space-sm);
   font-size: var(--font-size-md);

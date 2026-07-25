@@ -1,69 +1,55 @@
-# Download & Installation
+!!! Warning "Currently Tested Enviroment"
 
-!!! note "Important"
-    There are **two install methods**:
+Star Citizen OpenDeck is still in active development. The installation and configuration documented here reflect the environments that have been tested and confirmed to work.
 
-    - **Simple:** download the runtime-included package. No extra runtime install is required.
-    - **Advanced:** download the smaller runtime-required package and install **.NET 10.0 Desktop Runtime x64** first.
+Other Linux distributions, hardware architectures, OpenDeck versions, and Star Citizen/Wine configurations may also work, but have not yet been verified.
 
-
-## Download the Plugin
-
-- [Download Simple](https://github.com/ROBdk97/SCStreamDeck/releases/latest/download/com.robdk97.scstreamdeck.runtime-included.streamDeckPlugin)
-- [Download Advanced](https://github.com/ROBdk97/SCStreamDeck/releases/latest/download/com.robdk97.scstreamdeck.runtime-required.streamDeckPlugin)
-
-Choose one of these packages from the latest release:
-
-- **Simple:** [`com.robdk97.scstreamdeck.runtime-included.streamDeckPlugin`](https://github.com/ROBdk97/SCStreamDeck/releases/latest/download/com.robdk97.scstreamdeck.runtime-included.streamDeckPlugin)
-- **Advanced:** [`com.robdk97.scstreamdeck.runtime-required.streamDeckPlugin`](https://github.com/ROBdk97/SCStreamDeck/releases/latest/download/com.robdk97.scstreamdeck.runtime-required.streamDeckPlugin)
-
-**Use the direct buttons above, or if you prefer to browse GitHub manually:**
-
-### Manual Download from GitHub Releases
-
-1. Open: [https://github.com/ROBdk97/SCStreamDeck/releases](https://github.com/ROBdk97/SCStreamDeck/releases)
-2. Click the latest release (top entry).
-3. Scroll to `Assets`.
-4. Download either:
-   - `com.robdk97.scstreamdeck.runtime-included.streamDeckPlugin` for the simple install method, or
-   - `com.robdk97.scstreamdeck.runtime-required.streamDeckPlugin` for the advanced install method.
-
-## Requirements
-
-| Install method | Requirements |
-| --- | --- |
-| Simple | Windows 10+, [Stream Deck App 6.4+](https://www.elgato.com/s/stream-deck-app) |
-| Advanced | Windows 10+, [Stream Deck App 6.4+](https://www.elgato.com/s/stream-deck-app), [.NET 10.0 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0) |
-
-
+As additional configurations are tested and compatibility issues are identified or resolved, this documentation will be updated accordingly.
 
 ## Installation
 
-1. Confirm that you meet the requirements for your chosen install method above.
-2. Double-click the downloaded `.streamDeckPlugin` file.
-3. Create or select a profile. (Optional)
-4. In the actions panel on the right, look for `Star Citizen Stream Deck`.
-5. Drag the desired key from the right panel and drop it onto a key slot on the left.
+-   Download latest SCOpenDeck plugin release [here](https://github.com/Balancium/SCOpenDeck).
+-   Download latest OpenDeck from github [here](https://github.com/nekename/OpenDeck) or from flatpak if thats how you prefer.
 
-!!! tip "The plugin needs a moment to initialize."
-    - Wait until the loading spinner on the keys disappears.  
-    - If it can’t detect your Star Citizen installation, it will show an error message.  
-    - In this case, open the `Control Panel` key and set a custom installation path for your desired channel (`LIVE`, `HOTFIX`, `PTU`, `EPTU`, or `TECH-PREVIEW`).
+1.  Extract downloaded SCOpenDeck plugin.
+2.  Put the extracted SCOpenDeck plugin in the OpenDeck plugin directory.
+3.  If OpenDeck is installed through Flatpak, complete the Flatpak setup below before starting OpenDeck.
+4.  Restart OpenDeck.
 
-## Control Panel features
+## Verification
 
-After adding the `Control Panel` action to a key, you can:
+-   SCOpenDeck should apear in OpenDeck.
+-   The Control Panel opens without remaining on the loading indicator.
+-   Your Star Citizen installation and channel are detected.
+-   Adaptive key/Toggle key opens without remaining on the loading indicator.
+-   When button is pressed on the stream deck it should work in game.
 
-1. Choose your preferred Star Citizen channel.
-2. Set a custom `Data.p4k` override for `LIVE`, `HOTFIX`, `PTU`, `EPTU`, or `TECH-PREVIEW`.
-3. Select a theme.
-4. Choose the plugin language automatically or override it manually.
+### If you are using flatpak
 
-## Supported plugin languages
+When OpenDeck is installed through Flatpak, additional permissions are required for SCOpenDeck to access system resources outside of the Flatpak sandbox.
 
-The plugin UI and Property Inspector currently support:
+OpenDeck will need audio permissions.
 
-- English
-- Deutsch
-- Français
-- Español
+OpenDeck will need file permissions to your star citizen dir and permissions to where your audio files are if using audio with buttons.
+
+OpenDeck will need /dev/uinpuit permissions SCOpenDeck uses Linux /dev/uinput to generate keyboard and mouse input.
+
+## Currently tested
+
+-   **OS:** Bazzite
+-   **Architecture:** x86\_64
+-   **OpenDeck:** Flatpak installation 7.1.0
+-   **Star Citizen:** Version Alpha 4.9.0 Installed through [starcitizen-lug/lug-helper](https://github.com/starcitizen-lug/lug-helper)
+
+## Requirments
+
+-   Read and write access to /dev/uinput for keyboard and mouse input.
+-   A working Linux audio environment accessible to OpenDeck for click-sound playback.
+-   OpenDeck with access to the star citizen installation.
+-   Star Citizen running from a Wine prefix.
+
+# Current audio limitation
+
+## Custom click sounds currently support WAV files on Linux.
+
+## MP3 playback is not currently supported in the tested OpenDeck Flatpak environment. Support for additional audio formats is planned for a future update.

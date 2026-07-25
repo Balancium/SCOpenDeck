@@ -5,7 +5,6 @@ site_url: https://balancium.github.io/SCOpenDeck/
 
 theme:
   name: material
-  custom_dir: docs/overrides
   font:
     text: Atkinson Hyperlegible
     code: Atkinson Hyperlegible Mono
@@ -32,9 +31,6 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.superfences
 
-extra_css:
-  - stylesheets/scopendeck.css
-
 nav:
     - Home: index.md
     - Getting Started:
@@ -45,7 +41,8 @@ nav:
           - Themes:
                 - About Themes: themes.md
                 - Theme Gallery: themegallery.md
-    - Help:
+    - Help & Credits:
           - Troubleshooting: troubleshooting.md
           - FAQ: faq.md
+          - Credits: credits.md
     - Support the Project: support.md

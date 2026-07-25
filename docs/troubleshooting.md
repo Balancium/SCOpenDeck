@@ -1,64 +1,272 @@
 # Troubleshooting
 
-## Plugin is stuck on "Loading functions..."
+This page covers common problems that may occur when using Star Citizen OpenDeck.
 
-1. If you installed the **advanced** package, make sure .NET 10 Desktop Runtime x64 is installed. [Requirements](install.md#requirements)
-2. Close Stream Deck completely then open it again.
-3. If the issue persists, go to `%APPDATA%\Elgato\StreamDeck\Plugins\com.robdk97.scstreamdeck.sdPlugin\`.
-4. Open the plugin log file (`pluginlog.log`) and check for errors.
-5. If you installed the **advanced** package and there is no log file, this usually indicates that .NET 10 Desktop Runtime x64 is not installed correctly (x86 vs x64 issue). Reinstall the correct version.
+SCOpenDeck is still in active development, and additional Linux distributions, OpenDeck configurations, and Wine environments may behave differently from the currently tested environment.
 
-## The plugin does not show up in Stream Deck
+## SCOpenDeck Does Not Appear in OpenDeck
 
-1. Confirm the Stream Deck app is version 6.4+.
-2. If you installed the **advanced** package, confirm .NET 10 Desktop Runtime is installed. [Requirements](install.md#requirements)
-3. Close Stream Deck completely then open it again.
-4. Go to `%APPDATA%\Elgato\StreamDeck\Plugins`. If you see a folder named `com.robdk97.scstreamdeck.sdPlugin`, delete it and try reinstalling after confirming steps 1 and 2.
+If SCOpenDeck does not appear in the OpenDeck action list after installation:
 
-## Double-clicking the downloaded `.streamDeckPlugin` file does nothing
+1.  Verify that the extracted plugin folder is inside the OpenDeck plugin directory.
+2.  Confirm that the plugin folder is named:
 
-1. Right-click the downloaded file and choose `Properties`.
-2. If you see an `Unblock` checkbox, enable it.
-3. Click `OK` and try again.
-4. Make sure that you uninstalled any previous versions of the plugin.
+```text
+io.github.balancium.scopendeck.sdPlugin
+```
+
+3.  Confirm that the plugin files are directly inside that folder and were not extracted into an additional nested directory.
+4.  Completely restart OpenDeck.
+
+---
+
+## Control Panel Remains on the Loading Indicator
+
+If the Control Panel opens but remains on the loading indicator, first verify that the SCOpenDeck plugin process started successfully.
+
+When using the OpenDeck Flatpak, also confirm that OpenDeck has permission to access:
+
+-   Your Star Citizen installation.
+-   `/dev/uinput`.
+-   The host audio system.
+
+Restart OpenDeck after changing Flatpak permissions.
+
+---
+
+## Star Citizen Is Not Detected
+
+SCOpenDeck must locate a valid Star Citizen installation before it can load Star Citizen functions.
+
+Open the **SCOpenDeck Control Panel** and check whether a valid channel is shown.
+
+A successfully detected installation should appear similar to:
+
+```text
+LIVE - Auto
+```
+
+If no installation is detected, verify that:
+
+-   Star Citizen is installed inside a Wine prefix.
+-   OpenDeck has filesystem access to the Wine prefix.
+-   The expected Star Citizen directory exists.
+-   The selected channel contains a valid `Data.p4k`.
+
+A typical installation may resemble:
+
+```text
+/home/user/Games/star-citizen/drive_c/Program Files/Roberts Space Industries/StarCitizen/LIVE/Data.p4k
+```
+
+### Using a Manual Override
+
+If automatic detection does not work, enter the complete absolute path to the channel's `Data.p4k` in the Control Panel and press **Enter**.
+
+When accepted, the channel should change to:
+
+```text
+LIVE - Custom
+```
+
+See the Configuration page for additional information about manual overrides.
+
+---
+
+## Selecting `Data.p4k` With FILE Does Not Work
+
+In the currently tested OpenDeck Flatpak environment, the browser-based file picker may only provide the filename rather than the complete host filesystem path.
+
+For example, selecting:
+
+```text
+/home/user/Games/star-citizen/drive_c/Program Files/Roberts Space Industries/StarCitizen/LIVE/Data.p4k
+```
+
+may result in only:
+
+```text
+Data.p4k
+```
+
+appearing in the field.
+
+SCOpenDeck requires the complete absolute path.
+
+Replace the filename with the full Linux path and press **Enter**.
+
+For example:
+
+```text
+/home/user/Games/star-citizen/drive_c/Program Files/Roberts Space Industries/StarCitizen/LIVE/Data.p4k
+```
+
+If the path is valid, the channel should display `Custom`.
+
+---
+
+## Function Dropdown Is Empty or Does Not Load
+
+Adaptive Key, Toggle Key, and Adaptive Dial require a valid Star Citizen installation before their function lists can be loaded.
+
+Check the Control Panel first.
+
+At least one valid channel should appear as either:
+
+```text
+LIVE - Auto
+```
+
+or:
+
+```text
+LIVE - Custom
+```
+
+If no valid installation is available, correct the installation path or configure a manual `Data.p4k` override.
+
+After correcting the installation, reopen the action's Property Inspector if necessary.
+
+---
+
+## Stream Deck Button Does Not Work In-Game
+
+SCOpenDeck generates keyboard and mouse input through Linux `/dev/uinput`.
+
+If the action is configured correctly but pressing the Stream Deck button does nothing in Star Citizen, check access to `/dev/uinput`.
+
+The current user must be able to read from and write to `/dev/uinput`.
+
+When OpenDeck is installed through Flatpak, `/dev/uinput` must also be accessible from inside the Flatpak sandbox.
+
+You can check this with:
 
 !!! note
-    Windows SmartScreen or antivirus can block new downloads. If the file was removed, download it again.
 
-## Star Citizen path not detected
+The exact method used to grant `/dev/uinput` access may depend on the Linux distribution and system configuration.
 
-1. Drag `Control Panel` from the right panel and drop it to a desired key on the left.
-2. Set a custom installation path for your desired channel (`LIVE`, `HOTFIX`, `PTU`, `EPTU`, or `TECH-PREVIEW`).
+SCOpenDeck has been tested with working `/dev/uinput` access on Bazzite.
 
-## The plugin is in the wrong language
 
-1. Add the `Control Panel` action to a key.
-2. Open the Property Inspector for that key.
-3. Under `Plugin Language`, switch from `Auto` to your preferred language.
-4. If `Auto` already looks correct, use `FORCE REDETECTION` and reopen the Property Inspector.
+---
 
-## Actions do nothing in game
+## Button Works Outside Star Citizen but Not In-Game
 
-- Make sure Star Citizen is the active window.
-- Try running the Stream Deck app as Administrator.
-- If you changed any keybinding in-game while using the Plugin, you can either:
+If generated input works in another application but not in Star Citizen:
 
-    1. Restart Stream Deck app.
-    2. Use `Control Panel` and click `FORCE REDETECTION`.  
-  
+-   Confirm that Star Citizen is focused when testing.
+-   Verify that the selected Star Citizen function corresponds to the expected in-game binding.
+-   Check whether the binding has been changed inside Star Citizen.
+-   Try the force redetection button.
+-   Restart Star Citizen after making major input or Wine configuration changes.
 
-- Mouse button binds don't work while moving (mouse1 - mouse5)
-If an in-game action is bound to `mouse1`…`mouse5`, Stream Deck-triggered input may only register when the mouse is not moving. 
-This is a Star Citizen (EAC) limitation with synthetic mouse events (`SendInput`) during relative mouse handling.
-Use a keyboard bind for Stream Deck actions for best reliability.
+---
 
-## I can't see Adaptive Key / Toggle Key in the Multi Action list
+## Custom Click Sound Does Not Play
 
-This has been disabled by default, if you want to enable it:
+Custom click sounds require:
 
-1. Go to `%APPDATA%\Elgato\StreamDeck\Plugins\com.robdk97.scstreamdeck.sdPlugin\`.
-2. Open `manifest.json` in a text editor.
-3. Find the line with `"SupportedInMultiActions": false,` and change it to `"SupportedInMultiActions": true,`.
+-   A valid absolute file path.
+-   OpenDeck filesystem access to the audio file.
+-   Access to the host audio system.
+-   A supported audio format(.wav).
 
-!!! note
-    I would recommend not using Toggle Keys in Multi Actions, as their state management can lead to unexpected behavior. Adaptive Keys are generally safe to use in Multi Actions.
+### Use the Complete Path
+
+The sound field must contain the complete absolute Linux path.
+
+For example:
+
+```text
+/home/user/Sounds/click.wav
+```
+
+A value such as:
+
+```text
+click.wav
+```
+
+may not be sufficient.
+
+If the FILE button only inserts the filename, manually paste the complete path and press **Enter**.
+
+---
+
+## MP3 Click Sounds Do Not Play
+
+MP3 custom click sounds are currently **not supported in the tested Linux/OpenDeck environment**.
+
+Use a WAV file instead.
+
+For example:
+
+```text
+/home/user/Sounds/click.wav
+```
+
+WAV playback has been tested and confirmed to work.
+
+Support for additional audio formats may be added in a future release.
+
+---
+
+## Custom Sound Path Disappears
+
+If a custom sound path disappears after being entered, verify that:
+
+-   The file still exists.
+-   The full absolute path was entered.
+-   OpenDeck can access that location.
+
+SCOpenDeck checks whether the configured sound file exists before attempting playback.
+
+---
+
+## Manual `Data.p4k` Override Is Rejected
+
+A manual override must point directly to a valid `Data.p4k`.
+
+Correct:
+
+```text
+/home/user/Games/star-citizen/drive_c/Program Files/Roberts Space Industries/StarCitizen/LIVE/Data.p4k
+```
+
+Incorrect:
+
+```text
+/home/user/Games/star-citizen/
+```
+
+Incorrect:
+
+```text
+Data.p4k
+```
+
+After entering the complete path, press **Enter**.
+
+A valid manual override should cause the channel to display:
+
+```text
+LIVE - Custom
+```
+---
+
+## Still Having Problems?
+
+When reporting an issue, include as much of the following information as possible:
+
+-   Linux distribution and version.
+-   CPU architecture.
+-   OpenDeck version and installation method.
+-   SCOpenDeck version.
+-   Star Citizen channel.
+-   How Star Citizen was installed.
+-   Wine prefix location.
+-   Whether automatic detection or a manual `Data.p4k` override is being used.
+-   Whether `/dev/uinput` is readable and writable from OpenDeck.
+-   Whether the issue also occurs after restarting OpenDeck.
+
+Do not include passwords, account credentials, authentication tokens, or other sensitive information when submitting logs or issue reports.

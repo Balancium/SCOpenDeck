@@ -1,100 +1,154 @@
-![Star Citizen Stream Deck Plugin](./docs/assets/images/scsd-banner.png)
+# Star Citizen OpenDeck
 
+**Star Citizen OpenDeck (SCOpenDeck)** is a native Linux/OpenDeck port of the Star Citizen Stream Deck plugin originally developed through the `streamdeck-starcitizen` / `SCStreamDeck` community projects.
 
-User Guide: https://robdk97.github.io/SCStreamDeck/  
-Download latest Release: [Here](https://github.com/ROBdk97/SCStreamDeck/releases/latest)  
-Report bugs / feature requests: https://github.com/ROBdk97/SCStreamDeck/issues
+SCOpenDeck brings Star Citizen function controls, adaptive keys, toggle keys, dial support, installation detection, and plugin configuration to Linux through [OpenDeck](https://github.com/nekename/OpenDeck).
 
-<br>
+> \[!WARNING\] SCOpenDeck is still in active development. The currently documented environment has been tested and confirmed to work, but other Linux distributions, OpenDeck versions, architectures, and Wine configurations may not yet be verified.
 
-> [!WARNING]
-> **This site is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. 
-> All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd.. Star Citizen®, 
-> Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.**  
+## Features
 
-<br>
+-   **Adaptive Key**: A key that executes keybindings based on the activation mode for a given binding.
+    -   *Example:* Two in-game bindings (Tap vs Hold) on `Num-` executes only the Tap function when this is the assigned function.
+-   **Adaptive Dial** *(Stream Deck+)*: A dial that maps separate Star Citizen functions to rotate left, rotate right, and dial push. Rotation fires the assigned function once per tick; push respects the action's activation mode.
+-   **Toggle Key**: A key that toggles between two states (e.g., landing gear up/down). Can be reset to match the current in-game state on de-sync.
+-   **Control Panel Key**: A dedicated key for managing global plugin settings such as themes, preferred channel selection, per-channel installation overrides, and plugin language.
+-   **Auto-Detection of Star Citizen Installation Path**: Automatically detects the installation path of Star Citizen.
+-   **Multiple Channels Support**: Supports LIVE, HOTFIX, PTU, EPTU, and TECH-PREVIEW installations.
+-   **Theme Support**: Themes for customizing the appearance of the plugin. Includes a template for creating your own themes!
+-   **Click Sound**: Provides audio feedback on key presses with configurable sound files (.wav) through ALSA.
 
-## Requirements
+## Currently Tested
 
-[![Windows 10+](https://img.shields.io/badge/Windows-10%2B-blue?logo=windows&logoColor=white)](https://www.microsoft.com/windows)
-[![Stream Deck v6.4+](https://img.shields.io/badge/Stream%20Deck%20App-6.4%2B-purple?logo=elgato&logoColor=white)](https://www.elgato.com/s/stream-deck-app)
+SCOpenDeck has currently been tested with:
 
-## Installation Options
+-   **OS:** Bazzite
+-   **Architecture:** x86\_64
+-   **OpenDeck:** Flatpak installation, version 7.1.0
+-   **Star Citizen:** Alpha 4.9.0
+-   **Installation method:** [LUG Helper](https://github.com/starcitizen-lug/lug-helper)
+-   **Environment:** Star Citizen installed inside a Wine prefix
 
-| Method | Package | Runtime requirement |
-| --- | --- | --- |
-| Simple | [`com.robdk97.scstreamdeck.runtime-included.streamDeckPlugin`](https://github.com/ROBdk97/SCStreamDeck/releases/latest/download/com.robdk97.scstreamdeck.runtime-included.streamDeckPlugin) | None |
-| Advanced | [`com.robdk97.scstreamdeck.runtime-required.streamDeckPlugin`](https://github.com/ROBdk97/SCStreamDeck/releases/latest/download/com.robdk97.scstreamdeck.runtime-required.streamDeckPlugin) | Install [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0) |
-
-## Project Info
-
-### Status
-[![GitHub release](https://img.shields.io/github/release/ROBdk97/SCStreamDeck?include_prereleases=&sort=semver&color=2ea44f)](https://github.com/ROBdk97/SCStreamDeck/releases/)
-[![License](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE.md)
-[![Contributions - welcome](https://img.shields.io/badge/Contributions-welcome-2ea44f)](CONTRIBUTING.md)  
-
-![Code scanning](https://github.com/ROBdk97/SCStreamDeck/workflows/CodeQL/badge.svg)
-[![CI](https://github.com/ROBdk97/SCStreamDeck/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ROBdk97/SCStreamDeck/actions/workflows/ci.yml)
-
-### Programming Languages
-[![C#](https://img.shields.io/badge/C%23-239120?logo=c-sharp&logoColor=white)](https://learn.microsoft.com/dotnet/csharp)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
-### Support / Funding
-[![PayPal](https://img.shields.io/badge/PayPal-Support-blue?style=flat&logo=paypal&logoColor=white)](https://www.paypal.me/robdk97)
-
-
-
-## Current Features
-
-- **Adaptive Key**: A key that executes keybindings based on the activation mode for a given binding.
-    - *Example:* Two in-game bindings (Tap vs Hold) on `Num-` executes only the Tap function when this is the assigned function.
-- **Adaptive Dial** *(Stream Deck+)*: A dial that maps separate Star Citizen functions to rotate left, rotate right, and dial push. Rotation fires the assigned function once per tick; push respects the action's activation mode.
-- **Toggle Key**: A key that toggles between two states (e.g., landing gear up/down). Can be reset to match the current in-game state on de-sync.
-- **Control Panel Key**: A dedicated key for managing global plugin settings such as themes, preferred channel selection, per-channel installation overrides, and plugin language.
-- **Auto-Detection of Star Citizen Installation Path**: Automatically detects the installation path of Star Citizen.
-- **Multiple Channels Support**: Supports LIVE, HOTFIX, PTU, EPTU, and TECH-PREVIEW installations.
-- **Plugin UI Localization**: Built-in plugin and Property Inspector localization for English, German, French, and Spanish, with auto-detect and a Control Panel override.
-- **Mouse Wheel Support**: Supports mouse wheel actions for bindings that use mouse wheel input (Mouse Wheel Up/Down).
-- **Custom Language Support**: Supports custom language files for localization when using custom global.ini from the community, e.g. [StarCitizen-Deutsch-INI by rjcncpt](https://github.com/rjcncpt/StarCitizen-Deutsch-INI).
-- **Theme Support**: Themes for customizing the appearance of the plugin. Includes a template for creating your own themes!
-- **Click Sound**: Provides audio feedback on key presses with configurable sound files (.wav and .mp3).
-
+These are the configurations currently confirmed to work and should not be interpreted as strict requirements.
 
 ## Installation
 
-See the full installation guide: https://robdk97.github.io/SCStreamDeck/install/
+See [Install](http://localhost:37213/docs/Install.md) for installation
+
+## Configuration
+
+SCOpenDeck attempts to detect Star Citizen automatically.
+
+A detected installation will appear in the Control Panel similar to:
+
+```text
+LIVE - Auto
+```
+
+Manual per-channel overrides can also be configured by entering the complete absolute Linux path to that channel's `Data.p4k`:
+
+```text
+/home/user/Games/star-citizen/drive_c/Program Files/Roberts Space Industries/StarCitizen/LIVE/Data.p4k
+```
+
+A valid manual override will appear as:
+
+```text
+LIVE - Custom
+```
+
+In the currently tested OpenDeck Flatpak environment, the browser-based file picker may provide only the selected filename rather than the complete host filesystem path. When this occurs, enter or paste the full absolute path into the field and press **Enter**.
+
+## Custom Click Sounds
+
+Custom click sounds currently support **WAV files on Linux**.
+
+Enter or paste the complete absolute path to the WAV file into the sound field and press **Enter**.
+
+Example:
+
+```text
+/home/user/Sounds/click.wav
+```
+
+MP3 custom click-sound playback is not currently supported and may be added in a future update.
+
+## Documentation
+
+Full documentation is available in the [`docs`](http://localhost:37213/docs/) directory.
+
+-   [Installation](http://localhost:37213/docs/install.md)
+-   [Configuration](http://localhost:37213/docs/configuration.md)
+-   [Usage](http://localhost:37213/docs/usage.md)
+-   [Troubleshooting](http://localhost:37213/docs/troubleshooting.md)
+-   [Credits](http://localhost:37213/docs/credits.md)
+
+Additional documentation for building and frequently asked questions is planned.
+
+## Project History
+
+SCOpenDeck builds on the work of several developers who have maintained and expanded the Star Citizen Stream Deck project over time.
+
+### mhwlng
+
+The original project was created by **mhwlng**:
+
+[mhwlng/streamdeck-starcitizen](https://github.com/mhwlng/streamdeck-starcitizen)
+
+### Jarex985
+
+Development was later continued and expanded by **Jarex985**:
+
+[Jarex985/SCStreamDeck](https://github.com/Jarex985/SCStreamDeck)
+
+### ROBdk97
+
+**ROBdk97** later continued maintaining and improving Jarex's version while Jarex was unavailable:
+
+[ROBdk97/SCStreamDeck](https://github.com/ROBdk97/SCStreamDeck)
+
+SCOpenDeck is currently based on ROBdk97's continuation of SCStreamDeck and therefore contains work originating from **mhwlng**, **Jarex985**, **ROBdk97**, and other contributors to those projects.
+
+See [Credits](http://localhost:37213/docs/credits.md) for additional attribution.
+
+## Linux / OpenDeck Port
+
+The Linux/OpenDeck port is maintained by **Balancium**.
+
+The port adds Linux-specific functionality including:
+
+-   Native `/dev/uinput` keyboard and mouse input
+-   Linux key-code mapping
+-   Wine-prefix Star Citizen detection
+-   Linux path handling
+-   Manual Linux `Data.p4k` overrides
+-   ALSA audio output
+-   OpenDeck Property Inspector compatibility changes
 
 ## Known Limitations
 
-**Mouse buttons (mouse1 - mouse5) don't work while moving the mouse in Star Citizen**  
+-   Custom click sounds currently support WAV files on Linux.
+-   MP3 click-sound playback is not currently supported.
+-   OpenDeck's file picker may return only a filename instead of the complete host path.
+-   Architectures other than x86\_64 have not yet been tested.
+-   Compatibility outside the currently tested environment is still being evaluated.
 
-Star Citizen can ignore synthetic mouse button events sent by Windows user-mode injection (the plugin uses `SendInput`) while the game is actively reading mouse movement for aiming/flying (relative mouse input).   
-This can make Stream Deck-triggered mouse clicks (mouse1–mouse5, including MMB/mouse3) unreliable unless the mouse is perfectly still.
+## Contributing
 
-Workarounds:
+Bug reports, compatibility reports, documentation improvements, testing, and code contributions are welcome.
 
-- Prefer binding Stream Deck actions to **keyboard keys** in Star Citizen.
+See [CONTRIBUTING.md](http://localhost:37213/CONTRIBUTING.md) for contribution information.
 
-Why not “fix” it in the plugin?
+## License
 
-- The "reliable" approach is HID-level injection (virtual mouse / driver). This plugin intentionally avoids driver-based input injection due to potential anti-cheat / ToS risk.
+SCOpenDeck is distributed under the terms described in the repository's [LICENSE](http://localhost:37213/LICENSE) file.
 
-## Credits
+## Disclaimer
 
-Star Citizen Stream Deck Plugin uses the following open-source projects and libraries:
+Star Citizen OpenDeck is an independent community project.
 
-- [streamdeck-tools by BarRaider](https://github.com/BarRaider/streamdeck-tools) - for the excellent C# library.
-- [sdpi-components by GeekyEggo](https://github.com/GeekyEggo/sdpi-components) - for the excellent Stream Deck Property Inspector components.
-- [InputSimulatorPlus by TChatzigiannakis](https://github.com/TChatzigiannakis/InputSimulatorPlus) - (although i think this might be a modified fork of BarRaider, will verify later)
-- [NAudio by Mark Heath](https://github.com/naudio/NAudio) - for audio playback support.
+It is not affiliated with, endorsed by, or sponsored by Cloud Imperium Games, Roberts Space Industries, or Elgato.
 
-## Acknowledgements
+Star Citizen OpenDeck is designed for use with the open-source OpenDeck project but is maintained independently.
 
-This project was inspired by the following repositories (code rewritten from scratch and optimized):
-
-- [unp4k by dolkensp](https://github.com/dolkensp/unp4k) - for letting me browse through the P4K file and understand its structure.
-- [SCJMapper-V2 by SCToolsfactory](https://github.com/SCToolsfactory/SCJMapper-V2) - for the great work on Star Citizen keybindings extraction.
-- [streamdeck-starcitizen by mhwlng](https://github.com/mhwlng/streamdeck-starcitizen) - for the initial idea of a Stream Deck plugin for Star Citizen. :)
-- [SCStreamDeck by Jarex985](https://github.com/Jarex985/SCStreamDeck) - Forked/Optimized/Modernized because the owner was inactive
+**Star Citizen**, **Stream Deck**, and other product names and trademarks belong to their respective owners.

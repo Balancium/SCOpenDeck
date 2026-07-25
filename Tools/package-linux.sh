@@ -31,6 +31,10 @@ cp -a \
     "$ROOT_DIR/PluginCore/PropertyInspector" \
     "$PACKAGE_DIR/"
 
+rm -rf \
+    "$PACKAGE_DIR/PropertyInspector/js/src" \
+    "$PACKAGE_DIR/PropertyInspector/css/src"
+
 install -m 0644 \
     "$ROOT_DIR/PluginCore/manifest.json" \
     "$PACKAGE_DIR/manifest.json"

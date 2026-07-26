@@ -2,12 +2,12 @@
 
 ## Default
 
-![Default](assets/images/default-theme.png){ style="width:50%; height:auto;" }
+![Default](http://localhost:37213/docs/assets/images/default-theme.png)  
 
 ## Concierge Gold
 
-![Concierge Gold](assets/images/concierge-theme.png){ style="width:50%; height:auto;" }
+![Concierge Gold](http://localhost:37213/docs/assets/images/concierge-theme.png)  
 
 ## Crusader Blue
 
-![Crusader Blue](assets/images/crusader-theme.png){ style="width:50%; height:auto;" }
+![Crusader Blue](http://localhost:37213/docs/assets/images/crusader-theme.png)

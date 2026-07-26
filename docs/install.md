@@ -1,4 +1,4 @@
-!!! Warning "Currently Tested Enviroment"
+> [!Warning] "Currently Tested Enviroment"
 
 Star Citizen OpenDeck is still in active development. The installation and configuration documented here reflect the environments that have been tested and confirmed to work.
 
@@ -50,6 +50,6 @@ OpenDeck will need /dev/uinpuit permissions SCOpenDeck uses Linux /dev/uinput to
 
 # Current audio limitation
 
-## Custom click sounds currently support WAV files on Linux.
+### Custom click sounds currently support WAV files on Linux.
 
-## MP3 playback is not currently supported in the tested OpenDeck Flatpak environment. Support for additional audio formats is planned for a future update.
+### MP3 playback is not currently supported in the tested OpenDeck Flatpak environment. Support for additional audio formats is planned for a future update.

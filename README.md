@@ -4,7 +4,7 @@
 
 SCOpenDeck brings Star Citizen function controls, adaptive keys, toggle keys, dial support, installation detection, and plugin configuration to Linux through [OpenDeck](https://github.com/nekename/OpenDeck).
 
-> \[!WARNING\] SCOpenDeck is still in active development. The currently documented environment has been tested and confirmed to work, but other Linux distributions, OpenDeck versions, architectures, and Wine configurations may not yet be verified.
+> [!WARNING] SCOpenDeck is still in active development. The currently documented environment has been tested and confirmed to work, but other Linux distributions, OpenDeck versions, architectures, and Wine configurations may not yet be verified.
 
 ## Features
 
@@ -33,7 +33,7 @@ These are the configurations currently confirmed to work and should not be inter
 
 ## Installation
 
-See [Install](http://localhost:37213/docs/Install.md) for installation
+See [Install](docs/install.md) for installation
 
 ## Configuration
 
@@ -75,13 +75,12 @@ MP3 custom click-sound playback is not currently supported and may be added in a
 
 ## Documentation
 
-Full documentation is available in the [`docs`](http://localhost:37213/docs/) directory.
+Full documentation is available in the [`docs`](docs) directory.
 
--   [Installation](http://localhost:37213/docs/install.md)
--   [Configuration](http://localhost:37213/docs/configuration.md)
--   [Usage](http://localhost:37213/docs/usage.md)
--   [Troubleshooting](http://localhost:37213/docs/troubleshooting.md)
--   [Credits](http://localhost:37213/docs/credits.md)
+-   [Installation](docs/install.md)
+-   [Usage](docs/usage.md)
+-   [Troubleshooting](docs/troubleshooting.md)
+-   [Credits](docs/credits.md)
 
 Additional documentation for building and frequently asked questions is planned.
 
@@ -109,7 +108,7 @@ Development was later continued and expanded by **Jarex985**:
 
 SCOpenDeck is currently based on ROBdk97's continuation of SCStreamDeck and therefore contains work originating from **mhwlng**, **Jarex985**, **ROBdk97**, and other contributors to those projects.
 
-See [Credits](http://localhost:37213/docs/credits.md) for additional attribution.
+See [Credits](docs/credits.md) for additional attribution.
 
 ## Linux / OpenDeck Port
 
@@ -137,11 +136,9 @@ The port adds Linux-specific functionality including:
 
 Bug reports, compatibility reports, documentation improvements, testing, and code contributions are welcome.
 
-See [CONTRIBUTING.md](http://localhost:37213/CONTRIBUTING.md) for contribution information.
-
 ## License
 
-SCOpenDeck is distributed under the terms described in the repository's [LICENSE](http://localhost:37213/LICENSE) file.
+SCOpenDeck is distributed under the terms described in the repository's [LICENSE](LICENSE.md) file.
 
 ## Disclaimer
 

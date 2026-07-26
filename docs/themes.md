@@ -4,11 +4,11 @@ The plugin supports themes for the Property Inspector UI.
 
 ## Pick a Theme
 
-1. Add `Control Panel` to any key.
-2. Open the Property Inspector.
-3. Choose a theme from the **Theme** dropdown.
+1.  Add `Control Panel` to any key.
+2.  Open the Property Inspector.
+3.  Choose a theme from the **Theme** dropdown.
 
-![Theme Dropdown](assets/images/theme-dropdown.png){ style="width:45%; height:auto;" }
+![Theme Dropdown](http://localhost:37213/docs/assets/images/theme-dropdown.png)  
 
 ## Create a Custom Theme
 
@@ -48,12 +48,11 @@ You will find RGB color values defined as:
 
 ### Steps
 
-1. Copy the contents of `_theme-template.css` to a new file, for example `my-theme.css`.
-2. Change the RGB values in the new file.
-    - You can use [https://rgbcolorpicker.com/](https://rgbcolorpicker.com/) if you need help picking colors.
-3. Save the new file in the `themes` folder.
-4. Restart Stream Deck.
-5. Open `Control Panel` and select the new theme.
+1.  Copy the contents of `_theme-template.css` to a new file, for example `my-theme.css`.
+2.  Change the RGB values in the new file.
+    -   You can use [https://rgbcolorpicker.com/](https://rgbcolorpicker.com/) if you need help picking colors.
+3.  Save the new file in the `themes` folder.
+4.  Restart Stream Deck.
+5.  Open `Control Panel` and select the new theme.
 
-!!! note "Theme Name"
-    The dropdown name is generated from the filename. Example: `my-theme.css` shows up as `My Theme`.
+!!! note "Theme Name" The dropdown name is generated from the filename. Example: `my-theme.css` shows up as `My Theme`.
